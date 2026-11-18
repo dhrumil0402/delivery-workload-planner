@@ -1,0 +1,55 @@
+# Delivery Workload Planner
+
+Predicts the total number of orders a logistics company will receive on a
+given working day, so a planner can see in advance whether the day will be
+quiet, normal or busy.
+
+Final individual project for the course *AI Applications* (Xamk).
+This README is filled in phase by phase; installation and results come later.
+
+## Data
+
+**Daily Demand Forecasting Orders**, UCI Machine Learning Repository (id 409).
+<https://archive.ics.uci.edu/dataset/409/daily+demand+forecasting+orders>
+
+- 60 working days from a Brazilian logistics company, 13 columns, no missing values.
+- The file uses `;` between columns and `.` as a **thousands separator**
+  (`316.307` means 316,307). Every number with a dot has exactly three digits
+  after it, and only this reading makes the order columns add up exactly to
+  the total. All values are whole numbers.
+- The rows are in time order and form three blocks (most likely three months).
+  Two working days are missing inside the second block (Friday of week 3 and
+  Monday of week 4), so the days are **not perfectly consecutive**.
+
+### Data dictionary
+
+| Short name | Original header | Meaning | Known when planning? |
+|---|---|---|---|
+| `week_of_month` | Week of the month | Week of the month, 1–5 | **Yes** (calendar) |
+| `day_of_week` | Day of the week (Monday to Friday) | 2 = Mon, 3 = Tue, 4 = Wed, 5 = Thu, 6 = Fri (Brazilian convention: Sunday = 1) | **Yes** (calendar) |
+| `non_urgent` | Non-urgent order | Orders that day marked non-urgent | **No**, part of the total |
+| `urgent` | Urgent order | Orders that day marked urgent | **No**, part of the total |
+| `type_a` | Order type A | Orders of type A | **No**, part of the total |
+| `type_b` | Order type B | Orders of type B | **No**, part of the total |
+| `type_c` | Order type C | Orders of type C | **No**, part of the total |
+| `fiscal_sector` | Fiscal sector orders | Orders from the fiscal sector | **No**, part of the total (found in Phase 1, see below) |
+| `traffic_controller` | Orders from the traffic controller sector | Orders from the traffic controller sector | Unclear, "what-if" only |
+| `banking_1` | Banking orders (1) | Banking orders, group 1 | Unclear, "what-if" only |
+| `banking_2` | Banking orders (2) | Banking orders, group 2 | Unclear, "what-if" only |
+| `banking_3` | Banking orders (3) | Banking orders, group 3 | Unclear, "what-if" only |
+| `total_orders` | Target (Total orders) | Total orders that day | **Target** (what we predict) |
+
+### Why six columns can never be model features (data leakage)
+
+Checked on all 60 days (`notebooks/01_explore_data.ipynb`, section 5):
+
+| Sum | Largest difference from `total_orders` |
+|---|---|
+| `type_a + type_b + type_c` | **0** (exact on all 60 days) |
+| `non_urgent + urgent + fiscal_sector` | **0** (exact on all 60 days) |
+| `non_urgent + urgent` | 169,275 (exact only on the 13 days where `fiscal_sector` is 0) |
+
+These columns are pieces of the total. They are only known after the day is
+over, so a model that uses them just adds them up. It looks perfect but is
+useless for planning. The project plan expected five such columns; the data
+shows that `fiscal_sector` is a sixth.
