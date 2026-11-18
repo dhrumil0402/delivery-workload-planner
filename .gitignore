@@ -1,0 +1,21 @@
+# Virtual environment (never commit)
+.venv/
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Claude Code files (kept local, not published)
+CLAUDE.md
+.claude/
