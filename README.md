@@ -53,3 +53,18 @@ These columns are pieces of the total. They are only known after the day is
 over, so a model that uses them just adds them up. It looks perfect but is
 useless for planning. The project plan expected five such columns; the data
 shows that `fiscal_sector` is a sixth.
+
+### Cleaned data and feature sets
+
+`python -m src.data` reads the raw file, renames the columns to the short
+names above and saves `data/processed/daily_orders_clean.csv` (60 rows,
+13 whole-number columns). `src/data.py` defines three feature sets:
+
+| Set | Columns | Use |
+|---|---|---|
+| `honest` | `week_of_month`, `day_of_week` | Main model and the app |
+| `what_if` | calendar + `traffic_controller`, `banking_1`, `banking_2`, `banking_3` | Optional scenario only |
+| `leaky` | every column except the target | Leakage demonstration only |
+
+Weekday and week of the month are one-hot encoded, because they are labels
+and not quantities.

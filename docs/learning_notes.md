@@ -155,3 +155,107 @@ weekday carries real information. But the spread inside one weekday is
 57,000–105,000 orders, about as big as the differences between days. So a
 calendar-only model will have a large error, probably tens of thousands of
 orders.
+
+---
+
+## Phase 2: Data preparation (29 Nov 2026)
+
+### What was built
+
+- `src/data.py`, the one place where data is loaded and prepared:
+  - `load_raw()` reads the original CSV with `sep=";"` and `thousands="."`.
+  - `clean()` renames the 13 long headers to short snake_case names, puts
+    the columns in a fixed order, stops with an error if a column or a value
+    is missing, and stores every value as a whole number (`int64`).
+  - `get_features(df, feature_set)` returns the columns for one of three
+    feature sets, and `get_target(df)` returns `total_orders`.
+  - `one_hot_calendar()` turns the weekday and week-of-month codes into 0/1
+    columns.
+  - The column groups are written once at the top of the file
+    (`CALENDAR_COLUMNS`, `SECTOR_COLUMNS`, `BREAKDOWN_COLUMNS`), so the rule
+    "never use the breakdown columns" lives in a single place.
+- The cleaned table: `data/processed/daily_orders_clean.csv`
+  (comma-separated, short names, whole numbers). Created with
+  `python -m src.data`.
+- `tests/test_data.py` with 17 tests.
+
+**The three feature sets** (uses the Phase 1 finding: six leaky columns)
+
+| Set | Columns | After one-hot | Used for |
+|---|---|---|---|
+| `honest` | `week_of_month`, `day_of_week` | 8 | The main model and the app |
+| `what_if` | calendar + `traffic_controller`, `banking_1`, `banking_2`, `banking_3` | 12 | Optional scenario, clearly labelled |
+| `leaky` | calendar + the 6 breakdown columns + the 4 sector columns | 18 | Leakage demonstration only, never the app |
+
+The six breakdown columns are `non_urgent`, `urgent`, `type_a`, `type_b`,
+`type_c` and `fiscal_sector`.
+
+**Why a weekday is not a quantity.** `day_of_week` is stored as 2 to 6, but
+these are labels, not amounts. If the model used the number directly, it
+would assume Friday (6) is "three times" Tuesday (2), and that each step
+from one day to the next changes orders by the same fixed amount. A linear
+model would be forced to draw one straight line through the weekdays. The
+data does not look like that: Monday is far above the rest (390,215) and
+Tuesday to Friday are close together (263,348–303,932). With one-hot
+encoding each day gets its own 0/1 column, so the model can learn a separate
+effect for each day. The same goes for week of the month.
+
+One category of each column is dropped: Monday and week 1. They become the
+*reference*. A row of all zeros means "Monday in week 1", and every
+coefficient means "how many orders more or fewer than Monday" (or week 1).
+If all five days were kept, the five columns would always add up to 1,
+which is the same information as the intercept, and the coefficients would
+not be unique (the "dummy variable trap").
+
+The list of possible values is fixed in the code (days 2–6, weeks 1–5).
+That way a single day typed into the app gives the same 8 columns as the
+full data. A test checks this.
+
+### Real results
+
+- Cleaned data: **60 rows × 13 columns**, all 13 columns `int64`,
+  **0 missing values**.
+- First row check: `316.307` → 316,307 and the total `539.577` → 539,577.
+- `total_orders` after cleaning: mean 300,873, median 288,034,
+  min 129,412, max 616,453, std 89,602 (the same as Phase 1).
+- Largest difference between `type_a + type_b + type_c` and the total: **0**.
+- Largest difference between `non_urgent + urgent + fiscal_sector` and the
+  total: **0**.
+- `pytest`: **19 passed, 0 failed** (17 new in `test_data.py`, 2 from
+  Phase 0).
+
+What the tests check:
+
+- the shape (60 × 13) and the exact column names after cleaning
+- no missing values, and every column is a whole number
+- the dot is read as a thousands separator (first row = 539,577)
+- weekday codes are exactly 2–6 and weeks are within 1–5
+- both breakdown sums equal the target (tolerance of 1 order)
+- `honest` and `what_if` contain no breakdown column and not the target
+- `leaky` contains the breakdown columns but never the target itself
+- an unknown feature set name gives an error instead of a silent mistake
+- one-hot gives the same columns for one day as for all 60 days
+- the saved processed file is identical to the output of `clean()`
+
+### Questions the teacher might ask
+
+**Why did you one-hot encode the weekday instead of using the number 2–6?**
+Because the number is a label, not an amount. Using it directly forces a
+straight-line effect: each later day changes orders by the same step. The
+data shows Monday far above the other days and Tuesday to Friday close
+together. One-hot gives each day its own column and its own effect.
+Monday and week 1 are the reference, so the coefficients are read as
+"compared with Monday".
+
+**How do you make sure the leaky columns never get into a model by
+mistake?**
+The six breakdown columns are listed once in `src/data.py`. The honest and
+what-if sets are built only from the calendar and sector lists, and a test
+fails if any breakdown column or the target appears in them. Every model
+gets its columns from `get_features()`, never by picking columns by hand.
+
+**Why keep cleaning in code instead of fixing the CSV in Excel?**
+The raw file stays untouched, and every change (separator, thousands
+separator, new names, types) is written down in `clean()` and can be run
+again. A test checks that the saved processed file is exactly what
+`clean()` produces, so the two can never drift apart.
