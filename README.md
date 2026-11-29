@@ -68,3 +68,25 @@ names above and saves `data/processed/daily_orders_clean.csv` (60 rows,
 
 Weekday and week of the month are one-hot encoded, because they are labels
 and not quantities.
+
+## Final model (Phase 4)
+
+- **Default (honest):** the weekday average, trained on all 60 days.
+  Cross-validated MAE 60,349 ± 12,908 orders, about 20% of an average day.
+  No calendar model beat it (linear regression was 127 orders better on
+  MAE but won only 26 of 50 folds).
+- **What-if scenario:** linear regression with calendar + sector orders,
+  MAE 27,018 ± 8,126. Only valid if the sector orders are known in advance.
+
+`python -m src.evaluate` (model comparison), `python -m src.analysis`
+(error analysis and figures), `python -m src.train` (saves the models to
+`models/`).
+
+## Limitations
+
+- Only 60 working days (about three months) from one Brazilian company.
+- No seasons, holidays or weekends in the data.
+- Wide error margin: about ±60,000 orders on a typical day of 300,000, and
+  much larger misses on sudden busy days.
+- It is unclear whether the sector orders are known before the day, so the
+  what-if model is a scenario, not a forecast.

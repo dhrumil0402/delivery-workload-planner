@@ -93,6 +93,25 @@ def cross_validate(model, df, feature_set, n_splits=N_SPLITS, n_repeats=N_REPEAT
     return summarise(fold_scores(model, df, feature_set, n_splits, n_repeats))
 
 
+def cv_predictions(model, df, feature_set, n_splits=N_SPLITS, n_repeats=N_REPEATS):
+    """Out-of-fold prediction for every day, averaged over the repeats.
+
+    In each repeat every day is in the test part exactly once, so it gets
+    one prediction from a model that never saw it. With 10 repeats each day
+    gets 10 such predictions; we return their average.
+    """
+    X = get_features(df, feature_set)
+    y = get_target(df)
+    splitter = RepeatedKFold(
+        n_splits=n_splits, n_repeats=n_repeats, random_state=RANDOM_STATE
+    )
+    total = np.zeros(len(df))
+    for train_idx, test_idx in splitter.split(X):
+        fitted = clone(model).fit(X.iloc[train_idx], y.iloc[train_idx])
+        total[test_idx] += fitted.predict(X.iloc[test_idx])
+    return pd.Series(total / n_repeats, index=df.index, name="predicted")
+
+
 # ---------- the comparison ----------
 
 def experiments():

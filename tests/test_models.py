@@ -3,6 +3,7 @@
 import numpy as np
 import pandas as pd
 import pytest
+from sklearn.linear_model import LinearRegression
 
 from src.data import get_features, get_target, load_processed
 from src.evaluate import cross_validate
@@ -66,6 +67,16 @@ def test_every_model_fits_and_predicts(df, feature_set):
         predictions = model.fit(X, y).predict(X)
         assert len(predictions) == 60, name
         assert np.all(np.isfinite(predictions)), name
+
+
+def test_weekday_average_equals_linear_regression_on_weekday_only(df):
+    # Linear regression with only the weekday one-hot columns learns exactly
+    # the five weekday averages. So the "baseline" is also a linear model.
+    y = get_target(df)
+    weekday_only = pd.get_dummies(df["day_of_week"], prefix="day", drop_first=True, dtype=int)
+    linear = LinearRegression().fit(weekday_only, y).predict(weekday_only)
+    average = WeekdayMeanBaseline().fit(df, y).predict(df)
+    assert np.allclose(linear, average)
 
 
 def test_linear_model_predicts_a_single_day(df):

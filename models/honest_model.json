@@ -1,0 +1,18 @@
+{
+  "name": "weekday average",
+  "model_type": "WeekdayMeanBaseline",
+  "feature_set": "honest",
+  "features": [
+    "week_of_month",
+    "day_of_week"
+  ],
+  "cv_mae_mean": 60349.4,
+  "cv_mae_std": 12907.6,
+  "cv_rmse_mean": 81690.5,
+  "cv_r2_mean": -0.018,
+  "evaluation": "repeated k-fold (5 folds x 10 repeats)",
+  "training_rows": 60,
+  "training_date": "2026-11-29",
+  "reason": "No honest model beats the weekday average: linear regression is 127 orders better on MAE but wins only 26 of 50 folds, and is worse on RMSE and R\u00b2. The simplest model that performs as well is kept.",
+  "note": "Takes both calendar columns as input but only uses day_of_week."
+}

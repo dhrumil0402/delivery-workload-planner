@@ -60,6 +60,7 @@ FEATURE_SETS = {
 # one-hot columns are always the same, even for a single day in the app.
 WEEKDAY_CODES = [2, 3, 4, 5, 6]  # 2 = Monday ... 6 = Friday
 WEEK_OF_MONTH_CODES = [1, 2, 3, 4, 5]
+WEEKDAY_NAMES = {2: "Monday", 3: "Tuesday", 4: "Wednesday", 5: "Thursday", 6: "Friday"}
 
 
 def load_raw(path=RAW_FILE):

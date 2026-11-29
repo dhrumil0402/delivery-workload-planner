@@ -1,0 +1,21 @@
+{
+  "name": "linear regression (what-if)",
+  "model_type": "Pipeline",
+  "feature_set": "what_if",
+  "features": [
+    "week_of_month",
+    "day_of_week",
+    "traffic_controller",
+    "banking_1",
+    "banking_2",
+    "banking_3"
+  ],
+  "cv_mae_mean": 27017.7,
+  "cv_mae_std": 8126.3,
+  "cv_rmse_mean": 37674.7,
+  "cv_r2_mean": 0.742,
+  "evaluation": "repeated k-fold (5 folds x 10 repeats)",
+  "training_rows": 60,
+  "training_date": "2026-11-29",
+  "reason": "Best what-if model: 11,229 orders lower MAE than the random forest, better in 44 of 50 folds. Only for the 'if the planner already knew the sector orders' scenario."
+}

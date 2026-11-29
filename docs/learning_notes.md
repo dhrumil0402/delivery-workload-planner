@@ -369,3 +369,189 @@ A deeper tree makes more splits and ends up with leaves of only a few days.
 It then learns the noise of those few days instead of a real pattern
 (overfitting). With 48 training days per fold this happens fast: depth 2 has
 an MAE of 62,785, depth 4 has 67,709 and a much bigger spread (±16,223).
+
+---
+
+## Phase 4: Analysis and final model (29 Nov 2026)
+
+### What was built
+
+- `cv_predictions()` in `src/evaluate.py`: gives every day a prediction from
+  a model that never saw that day. In each of the 10 repeats each day is in
+  the test part once, so it gets 10 out-of-fold predictions; we use their
+  average.
+- `src/analysis.py` (`python -m src.analysis`):
+  - fold-by-fold (paired) comparisons between models
+  - a per-day error table (`reports/day_errors.csv`) and the 10 biggest
+    misses (`reports/biggest_errors.csv`)
+  - four figures:
+    - `06_predicted_vs_actual.png`
+    - `07_error_per_weekday.png`
+    - `08_decision_tree.png`
+    - `09_feature_importances.png`
+- `src/train.py` (`python -m src.train`): trains the final models on all 60
+  days and saves them to `models/`.
+  - `honest_model.joblib` + `.json`: the weekday average, the app's default
+  - `what_if_model.joblib` + `.json`: linear regression with the sector
+    orders, for the optional scenario
+  - Each JSON file lists the features, the model type, the cross-validated
+    MAE (mean and std), RMSE, R², the number of training rows, the training
+    date and the reason for the choice. `load_model()` reads both back.
+- `tests/test_train.py` (9 tests), plus one new test in `test_models.py`.
+
+### Real results
+
+**1. Does any honest model beat the weekday baseline?**
+
+No. All models were scored on the same 50 splits, so we can compare them
+fold by fold (MAE of model minus MAE of weekday baseline; negative = model
+is better):
+
+| Model (honest) | Mean difference | Std of difference | Folds where model is better |
+|---|---|---|---|
+| linear regression | −127 | 7,015 | 26 / 50 |
+| decision tree (depth 2) | +2,436 | 8,964 | 20 / 50 |
+| random forest | +3,229 | 8,557 | 18 / 50 |
+| *mean baseline* | +6,212 | 8,368 | 12 / 50 |
+
+Linear regression is 127 orders better on average, but the fold-to-fold
+variation of that difference is 7,015, and it wins only 26 of 50 folds: a
+coin flip. The trees and the forest are worse than the baseline. The weekday
+baseline does beat the plain mean (better in 38 of 50 folds), so the weekday
+is the one calendar feature that carries real information.
+
+**2. How much do the sector columns help (what-if)?**
+
+A lot, if the planner knew them. What-if linear regression vs honest
+linear regression: **33,204 orders lower MAE**, better in **50 of 50** folds
+(60,222 → 27,018, R² from −0.085 to 0.742). The random forest importances
+show where this comes from: `banking_2` 0.69 and `banking_1` 0.17; the
+calendar columns drop to 0.04 and 0.02. The what-if linear regression also
+beats the what-if random forest by 11,229 orders (better in 44/50 folds),
+so it is the what-if model.
+
+**3. Which days have the biggest errors, and is there a pattern?**
+
+The 10 biggest misses of the honest model (out-of-fold predictions):
+
+| Day | Block | Week | Weekday | Actual | Predicted | Error | What-if error |
+|---|---|---|---|---|---|---|---|
+| 33 | 2 | 4 | Tue | 616,453 | 276,990 | +339,463 | +944 |
+| 1 | 1 | 1 | Wed | 539,577 | 256,809 | +282,768 | +132,287 |
+| 40 | 3 | 1 | Fri | 416,830 | 252,750 | +164,080 | +19,570 |
+| 37 | 2 | 5 | Mon | 530,944 | 372,271 | +158,673 | +4,951 |
+| 3 | 1 | 1 | Fri | 129,412 | 273,602 | −144,190 | −16,042 |
+| 49 | 3 | 3 | Thu | 402,607 | 262,514 | +140,093 | +156,174 |
+| 29 | 2 | 3 | Mon | 490,790 | 379,120 | +111,670 | +2,865 |
+| 53 | 3 | 4 | Wed | 188,601 | 292,751 | −104,150 | −9,349 |
+| 5 | 1 | 2 | Tue | 210,517 | 313,745 | −103,228 | +36,420 |
+| 56 | 3 | 5 | Mon | 316,849 | 401,193 | −84,344 | −27,827 |
+
+(Error = actual − predicted; positive means the day was busier than
+predicted.)
+
+Patterns:
+
+- **The biggest misses are sudden busy days.** The four largest errors are
+  all under-predictions of spike days (616k, 540k, 417k, 531k). A calendar
+  model can only predict "a normal Tuesday", so it cannot see a spike
+  coming. These 10 days (one sixth of the data) cause **46%** of all the
+  absolute error.
+- **Week 1 is the most unpredictable.** MAE by week of the month: week 1
+  98,032; week 2 46,101; week 3 48,644; week 4 67,919; week 5 51,242. Both
+  the busiest-but-one day (day 1, 539,577) and the quietest day (day 3,
+  129,412) are in week 1, only two days apart.
+- **No weekday is clearly worse.** MAE per weekday ranges from 49,634
+  (Thursday) to 67,169 (Tuesday), and the average error (bias) per weekday
+  is close to 0 (between −1,723 and +2,207). The model is not
+  systematically wrong on any weekday; it is just noisy on all of them.
+- **The months differ.** Block 2 has a bias of +29,683 (busier than the
+  model expects) and blocks 1 and 3 have −17,455 and −12,115. A level that
+  shifts from month to month is something a calendar model cannot know.
+- **The what-if model fixes most spikes** (day 33: error +944 instead of
+  +339,463) but not all: day 1 (+132,287) and day 49 (+156,174) stay large
+  even with the sector orders.
+
+Note: the MAE of the averaged out-of-fold predictions (honest 59,480,
+what-if 25,587) is slightly lower than the fold average in `results.csv`
+(60,349 and 27,018), because averaging 10 predictions per day smooths them
+a little. The fold average is the number we report as the model's score.
+
+**What the figures show**
+
+- `06_predicted_vs_actual.png`: the honest predictions form a flat band
+  around 250k–400k whatever the actual value was; the what-if predictions
+  lie close to the diagonal.
+- `08_decision_tree.png`: the first split is `day_of_week <= 2`, i.e.
+  "Monday or not" (Mondays 390,215 vs other days 280,817). The second
+  splits use week of the month, but Phase 3 showed these extra splits make
+  the tree worse on unseen days.
+- `09_feature_importances.png`: the honest forest gives `week_of_month`
+  0.33 importance, even though it does not help on unseen days.
+  Importance measures how much a column was used to fit the training data,
+  not whether it improves predictions.
+
+**The final model (for now): the weekday average.**
+
+Rule: prefer the simplest model that performs about as well as the best.
+
+- Linear regression has the lowest MAE (60,222), but only by 127 orders,
+  and only 26 of 50 folds favour it.
+- The weekday average is better on RMSE (81,690 vs 84,323), R² (−0.018 vs
+  −0.085) and spread (±12,908 vs ±14,704).
+- It is the easiest model to explain: "the average of past Mondays".
+- It is a real model: linear regression with only the weekday one-hot
+  columns learns exactly these five averages (a test checks this). So the
+  final model can also be described as "linear regression on the weekday,
+  without week of the month, because week of the month only added noise".
+
+Trained on all 60 days, it predicts: Monday 390,215, Tuesday 303,932,
+Wednesday 281,928, Thursday 273,968, Friday 263,348. Cross-validated MAE
+**60,349 ± 12,908**, which is about **20% of an average day** (300,873).
+
+What-if model: linear regression with calendar + sector orders, CV MAE
+**27,018 ± 8,126**.
+
+Phase 5 may change this choice (Ridge, lag features, time-ordered
+evaluation).
+
+### Limitations
+
+- **Only 60 days.** Each test fold has 12 days, so every score moves by
+  ±13,000–15,000 between folds. Small differences between models cannot be
+  trusted.
+- **One company, in Brazil.** Nothing says these patterns hold for another
+  company or country, or for our own night routes.
+- **About three months, no seasons or holidays.** The data covers about three
+  months. It cannot show a Christmas peak or a summer dip. Two working days
+  are missing in block 2 (maybe holidays), but the data does not say.
+- **Weekdays only.** No weekend data, so the model cannot say anything about
+  Saturday or Sunday.
+- **Wide error margin.** The honest model is off by about 60,000 orders on a
+  typical day of 300,000 (20%), and by 100,000–340,000 on spike days. It
+  tells a planner "Mondays are busier", not "tomorrow will be a spike".
+- **The what-if numbers are a scenario, not a forecast.** We do not know
+  whether sector orders are known before the day starts. If they are not,
+  the what-if model cannot be used for real planning.
+
+### Questions the teacher might ask
+
+**Why is your final model just an average? Isn't that the baseline?**
+Yes, and that is the result. No model beat it: linear regression was 127
+orders better on average but won only 26 of 50 folds, and the trees and the
+forest were worse. I chose the simplest model that performs as well. It is
+also a linear regression on the weekday one-hot columns; a test shows both
+give the same predictions. Using a more complex model that is not better
+would only look impressive.
+
+**How do you know the 127-order difference is not real?**
+All models were scored on the same 50 splits, so I compared them fold by
+fold. The difference changes by ±7,015 from fold to fold and linear
+regression wins only 26 of 50 folds, about half. A real improvement would
+win almost every fold, like the what-if model does (50 of 50).
+
+**Where does your model go wrong?**
+On sudden busy days. The biggest error is day 33, a Tuesday with 616,453
+orders, predicted as 276,990. The 10 worst days cause 46% of all the error.
+Week 1 of the month is the hardest (MAE 98,032). The model has no
+information that could warn about a spike, only the weekday.
