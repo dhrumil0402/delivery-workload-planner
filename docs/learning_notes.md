@@ -259,3 +259,113 @@ The raw file stays untouched, and every change (separator, thousands
 separator, new names, types) is written down in `clean()` and can be run
 again. A test checks that the saved processed file is exactly what
 `clean()` produces, so the two can never drift apart.
+
+---
+
+## Phase 3: Baselines and models (29 Nov 2026)
+
+### What was built
+
+- `src/models.py`
+  - `MeanBaseline`: always predicts the average of the training days.
+  - `WeekdayMeanBaseline`: predicts the training average for that weekday
+    ("Mondays averaged N orders, so predict N"). A weekday that never
+    appeared in training gets the overall training mean.
+  - `linear_regression()`: one-hot calendar columns (from Phase 2), then
+    linear regression. Both steps are in one pipeline, so the one-hot step is
+    always applied the same way, in every fold and later in the app.
+  - `decision_tree(depth)` for depths 2, 3 and 4, and `random_forest()` with
+    200 trees of depth at most 4. Trees use the raw codes: a tree asks yes/no
+    questions like "day_of_week ≤ 2.5?", which separates Monday from the
+    rest in one split.
+  - Every model uses `random_state=42`.
+- `src/evaluate.py`
+  - `mae()`, `rmse()`, `r2()` written out in numpy, so each formula is visible.
+  - `fold_scores()` runs repeated 5-fold cross-validation (5 folds ×
+    10 repeats = 50 test folds of 12 days each). In every fold the model is
+    fitted on the 48 training days only, so the baselines never see the test
+    days. All models get exactly the same 50 splits, which makes the
+    comparison fair.
+  - `cross_validate()` returns the mean and standard deviation of MAE, RMSE
+    and R² across the 50 folds.
+  - `python -m src.evaluate` runs everything and saves the results.
+- Outputs:
+  - `reports/results.csv`: one row per model and feature set, with an
+    `evaluation` column (Phase 5 adds time-ordered rows).
+  - `reports/fold_scores.csv`: all 50 fold scores of every run (for the
+    Phase 4/5 spread and box plots).
+  - `reports/figures/05_mae_comparison.png`: MAE bar chart with ±1 std
+    error bars and a dashed line at the weekday baseline.
+- `tests/test_evaluate.py` (8 tests) and `tests/test_models.py` (8 tests).
+
+### Real results
+
+Repeated 5-fold CV, 5 × 10 = 50 folds. Mean ± standard deviation across folds.
+For scale: the average day has 300,873 orders.
+
+| Model | Features | MAE | RMSE | R² |
+|---|---|---|---|---|
+| mean baseline | none | 66,562 ± 15,045 | 87,704 ± 22,494 | −0.154 ± 0.224 |
+| weekday baseline | weekday | 60,349 ± 12,908 | 81,690 ± 23,874 | −0.018 ± 0.329 |
+| linear regression | honest | **60,222** ± 14,704 | 84,323 ± 25,982 | −0.085 ± 0.377 |
+| decision tree (depth 2) | honest | 62,785 ± 14,744 | 87,202 ± 24,298 | −0.179 ± 0.429 |
+| decision tree (depth 3) | honest | 63,825 ± 16,016 | 89,627 ± 25,476 | −0.219 ± 0.374 |
+| decision tree (depth 4) | honest | 67,709 ± 16,223 | 98,037 ± 29,036 | −0.524 ± 0.744 |
+| random forest | honest | 63,579 ± 15,261 | 90,862 ± 24,555 | −0.281 ± 0.470 |
+| linear regression | what-if | **27,018** ± 8,126 | 37,675 ± 13,220 | 0.742 ± 0.160 |
+| decision tree (depth 2) | what-if | 49,753 ± 13,242 | 63,703 ± 18,147 | 0.344 ± 0.278 |
+| decision tree (depth 3) | what-if | 49,757 ± 14,050 | 63,602 ± 19,282 | 0.326 ± 0.324 |
+| decision tree (depth 4) | what-if | 48,471 ± 14,462 | 61,344 ± 19,360 | 0.362 ± 0.345 |
+| random forest | what-if | 38,247 ± 10,010 | 51,277 ± 14,498 | 0.582 ± 0.172 |
+| linear regression | **leaky** | 0.00000017 | 0.0000002 | 1.000 |
+
+**What the table says**
+
+1. **No honest model really beats the weekday baseline.** The best honest
+   model, linear regression, has an MAE of 60,222 against the weekday
+   baseline's 60,349: a difference of **127 orders**, while the spread
+   across folds is about **13,000–15,000**. That difference is noise. With
+   only the calendar, "use the average for that weekday" is as good as
+   anything we tried. This is a valid finding, not a failure.
+2. **More complex honest models are worse.** The deeper the tree, the higher
+   the error (62,785 → 63,825 → 67,709), and the random forest (63,579) is
+   also worse than the baseline. With 48 training days and only two calendar
+   columns, extra flexibility learns noise (overfitting).
+3. **The weekday matters, but only a little.** Weekday baseline vs mean
+   baseline: 60,349 vs 66,562, about 6,200 orders (9%) better.
+4. **All honest R² values are below 0.** R² is computed inside each test
+   fold of 12 days and compared with *that fold's own* average, which the
+   model never saw. Even the weekday baseline (−0.018) does not beat that.
+   Put simply, calendar features explain almost none of the day-to-day
+   variation.
+5. **The sector columns help a lot (what-if).** Linear regression drops from
+   60,222 to **27,018** (55% lower), with R² 0.742. The random forest gets
+   38,247 and the trees around 49,000. But a planner probably does not know
+   these numbers in the morning, so this stays a "what-if" scenario.
+6. **The leak is confirmed.** With the breakdown columns, linear regression
+   misses by 0.00000017 orders on average (R² = 1.000). It is simply adding
+   the parts together. A perfect score on a real-world problem is a warning
+   sign, not a success.
+
+### Questions the teacher might ask
+
+**Your honest model does not beat the baseline. Is the project a failure?**
+No. The question was "can the calendar alone predict the workload?", and the
+honest answer is "not better than the weekday average". Linear regression is
+127 orders better than the weekday baseline, but the folds vary by about
+13,000–15,000, so the difference is noise. Without a baseline I would have
+reported an MAE of 60,222 and it might have looked like a result. The
+baseline shows that the model adds nothing beyond "Mondays are busy".
+
+**Why are your R² values negative? Isn't R² between 0 and 1?**
+Only on the training data. On unseen data R² compares the model with the
+average of the *test* days, which the model does not know. If the model is
+worse than that average, R² is below zero. Here even the weekday baseline is
+−0.018, which says the calendar explains almost none of the day-to-day
+variation.
+
+**Why does the deeper decision tree get worse?**
+A deeper tree makes more splits and ends up with leaves of only a few days.
+It then learns the noise of those few days instead of a real pattern
+(overfitting). With 48 training days per fold this happens fast: depth 2 has
+an MAE of 62,785, depth 4 has 67,709 and a much bigger spread (±16,223).

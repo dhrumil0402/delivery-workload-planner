@@ -1,0 +1,14 @@
+model,feature_set,evaluation,mae_mean,mae_std,rmse_mean,rmse_std,r2_mean,r2_std
+mean baseline,honest,repeated k-fold (5x10),66561.8013,15044.6389,87703.6353,22494.4607,-0.1538,0.2241
+weekday baseline,honest,repeated k-fold (5x10),60349.3704,12907.6218,81690.495,23874.0756,-0.0179,0.3289
+linear regression,honest,repeated k-fold (5x10),60222.2084,14704.1753,84323.2717,25982.4581,-0.0854,0.3768
+decision tree (depth 2),honest,repeated k-fold (5x10),62785.3441,14744.4502,87202.2735,24298.4621,-0.1794,0.4293
+decision tree (depth 3),honest,repeated k-fold (5x10),63825.0516,16015.7504,89626.6604,25476.399,-0.2187,0.3737
+decision tree (depth 4),honest,repeated k-fold (5x10),67708.6323,16223.1204,98036.996,29035.6841,-0.5244,0.7444
+random forest,honest,repeated k-fold (5x10),63578.7831,15260.9074,90861.7947,24554.962,-0.2806,0.4703
+linear regression,what_if,repeated k-fold (5x10),27017.7334,8126.3455,37674.7396,13219.6805,0.7423,0.1598
+decision tree (depth 2),what_if,repeated k-fold (5x10),49752.962,13241.5967,63702.6842,18146.847,0.3438,0.278
+decision tree (depth 3),what_if,repeated k-fold (5x10),49757.3951,14050.2342,63602.2649,19281.8801,0.326,0.3243
+decision tree (depth 4),what_if,repeated k-fold (5x10),48471.239,14461.5956,61343.7571,19360.2096,0.3625,0.3446
+random forest,what_if,repeated k-fold (5x10),38246.9642,10010.4908,51276.7345,14497.5621,0.5819,0.1722
+linear regression,leaky,repeated k-fold (5x10),0.0,0.0,0.0,0.0,1.0,0.0

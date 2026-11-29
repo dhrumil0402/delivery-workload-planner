@@ -1,0 +1,651 @@
+model,feature_set,fold,mae,rmse,r2
+mean baseline,honest,0,89942.4792,116982.328,-0.337
+mean baseline,honest,1,48685.4167,63447.8911,-0.0835
+mean baseline,honest,2,65675.0312,102446.4479,-0.0098
+mean baseline,honest,3,77766.3229,88305.9729,-0.2395
+mean baseline,honest,4,54493.5,73650.7319,-0.0113
+mean baseline,honest,5,75172.0833,87780.6399,-0.0075
+mean baseline,honest,6,56472.5972,81829.0677,-0.0143
+mean baseline,honest,7,80470.6319,125680.8275,-0.1293
+mean baseline,honest,8,70663.3646,84243.9156,-0.1274
+mean baseline,honest,9,48551.1111,57181.8526,-0.0891
+mean baseline,honest,10,58237.6806,68717.238,-0.626
+mean baseline,honest,11,54468.5208,74756.2692,-0.0344
+mean baseline,honest,12,37437.0833,50046.5753,-0.0267
+mean baseline,honest,13,85292.4549,105472.6349,-0.0007
+mean baseline,honest,14,95037.0069,132836.5206,-0.2734
+mean baseline,honest,15,63665.2014,80715.4996,-0.0
+mean baseline,honest,16,58944.7361,68135.7313,-0.6687
+mean baseline,honest,17,49037.3333,57881.1801,-0.1997
+mean baseline,honest,18,88337.5347,108093.2635,-0.1156
+mean baseline,honest,19,73604.1667,122245.3396,-0.0708
+mean baseline,honest,20,55072.1667,63700.2422,-0.042
+mean baseline,honest,21,76383.809,95157.6516,-0.0298
+mean baseline,honest,22,48673.2049,58622.9934,-0.9223
+mean baseline,honest,23,65507.2917,91484.9962,-0.1662
+mean baseline,honest,24,89085.6563,125433.3665,-0.0005
+mean baseline,honest,25,59091.2396,84750.5391,-0.0839
+mean baseline,honest,26,52911.3229,63760.6,-0.275
+mean baseline,honest,27,75692.125,99830.8138,-0.0251
+mean baseline,honest,28,78441.059,111224.7683,-0.0157
+mean baseline,honest,29,63336.8333,81134.5834,-0.0094
+mean baseline,honest,30,46417.7639,58245.1019,-0.0749
+mean baseline,honest,31,39267.9167,49177.5076,-0.0219
+mean baseline,honest,32,67385.1597,86916.4101,-0.0239
+mean baseline,honest,33,88840.4167,118606.4506,-0.0605
+mean baseline,honest,34,94478.1771,118238.3034,-0.4179
+mean baseline,honest,35,69023.7361,82935.1975,-0.4865
+mean baseline,honest,36,69952.1667,92599.3979,-0.0182
+mean baseline,honest,37,59331.7292,80310.8531,-0.0877
+mean baseline,honest,38,66308.4167,104801.0617,-0.0026
+mean baseline,honest,39,67636.3403,87566.7727,-0.0063
+mean baseline,honest,40,51867.875,62203.5052,-0.8696
+mean baseline,honest,41,71027.9583,86480.7256,-0.3358
+mean baseline,honest,42,68601.7639,97326.3448,-0.4057
+mean baseline,honest,43,62003.7951,101006.6921,-0.0065
+mean baseline,honest,44,83191.2361,104952.3595,-0.062
+mean baseline,honest,45,93848.1111,130029.3341,-0.0179
+mean baseline,honest,46,77836.9514,96959.861,-0.0166
+mean baseline,honest,47,50501.6319,69226.6489,-0.1318
+mean baseline,honest,48,54237.25,62007.968,-0.0108
+mean baseline,honest,49,50182.7049,70040.7865,-0.0
+weekday baseline,honest,0,83308.9262,110670.4063,-0.1966
+weekday baseline,honest,1,48498.9238,58255.0885,0.0866
+weekday baseline,honest,2,61286.2187,104174.753,-0.0442
+weekday baseline,honest,3,57646.8569,72467.7549,0.1652
+weekday baseline,honest,4,39903.9398,50990.6968,0.5152
+weekday baseline,honest,5,63635.3977,77936.9736,0.2058
+weekday baseline,honest,6,59462.7795,91323.478,-0.2633
+weekday baseline,honest,7,75098.3322,114625.9821,0.0607
+weekday baseline,honest,8,58145.1604,66196.586,0.3039
+weekday baseline,honest,9,43773.167,62072.4877,-0.2834
+weekday baseline,honest,10,52659.6751,56903.0027,-0.115
+weekday baseline,honest,11,50334.5705,59447.3622,0.3459
+weekday baseline,honest,12,48496.291,58152.0012,-0.3862
+weekday baseline,honest,13,81527.2262,110480.3165,-0.098
+weekday baseline,honest,14,69374.1098,113697.3912,0.0671
+weekday baseline,honest,15,56342.2252,69714.243,0.254
+weekday baseline,honest,16,44162.2333,52872.4798,-0.0048
+weekday baseline,honest,17,50463.0899,57766.0844,-0.1949
+weekday baseline,honest,18,65636.9735,81953.1114,0.3588
+weekday baseline,honest,19,82530.9472,133457.7635,-0.2763
+weekday baseline,honest,20,63902.6513,78655.8028,-0.5887
+weekday baseline,honest,21,63189.7919,77254.4276,0.3212
+weekday baseline,honest,22,54429.9286,62416.435,-1.1792
+weekday baseline,honest,23,55955.613,92594.7582,-0.1947
+weekday baseline,honest,24,79935.7968,119403.1288,0.0934
+weekday baseline,honest,25,55893.9618,71212.3516,0.2347
+weekday baseline,honest,26,48801.4306,58290.4483,-0.0656
+weekday baseline,honest,27,63327.2028,97266.1878,0.0269
+weekday baseline,honest,28,71650.1608,113179.5956,-0.0517
+weekday baseline,honest,29,54490.5382,70490.7326,0.2381
+weekday baseline,honest,30,57794.9282,72326.7909,-0.6575
+weekday baseline,honest,31,31408.0101,37095.1886,0.4185
+weekday baseline,honest,32,64773.114,95956.0478,-0.2479
+weekday baseline,honest,33,81619.1167,116543.8528,-0.024
+weekday baseline,honest,34,79284.1258,96340.6764,0.0587
+weekday baseline,honest,35,54922.9268,72967.4906,-0.1507
+weekday baseline,honest,36,62254.7522,92583.9771,-0.0179
+weekday baseline,honest,37,40743.8261,49077.3986,0.5938
+weekday baseline,honest,38,67786.3939,107745.7142,-0.0597
+weekday baseline,honest,39,68610.7251,79591.5674,0.1686
+weekday baseline,honest,40,45827.8309,53080.525,-0.3614
+weekday baseline,honest,41,67954.8585,79114.3056,-0.118
+weekday baseline,honest,42,66353.6994,98839.3118,-0.4497
+weekday baseline,honest,43,54831.75,104435.201,-0.076
+weekday baseline,honest,44,66715.7348,84010.283,0.3195
+weekday baseline,honest,45,79611.0926,119090.1004,0.1461
+weekday baseline,honest,46,80745.0633,108956.5102,-0.2837
+weekday baseline,honest,47,51122.95,60662.7872,0.1309
+weekday baseline,honest,48,54438.0524,68359.3757,-0.2284
+weekday baseline,honest,49,36805.4514,43825.8125,0.6085
+linear regression,honest,0,83719.1758,110821.2379,-0.1999
+linear regression,honest,1,49965.9219,55213.4296,0.1795
+linear regression,honest,2,61677.2972,112014.4544,-0.2072
+linear regression,honest,3,69716.9868,91176.7316,-0.3215
+linear regression,honest,4,34567.5987,48889.3762,0.5544
+linear regression,honest,5,70199.9891,88377.103,-0.0212
+linear regression,honest,6,53190.7398,91859.3729,-0.2782
+linear regression,honest,7,68060.8805,115319.8908,0.0493
+linear regression,honest,8,53033.2974,65977.5643,0.3085
+linear regression,honest,9,40567.3734,56678.1727,-0.07
+linear regression,honest,10,57940.6659,69214.1501,-0.6496
+linear regression,honest,11,47239.7022,60331.8867,0.3263
+linear regression,honest,12,38311.0885,51748.9122,-0.0977
+linear regression,honest,13,73639.6586,112800.2141,-0.1446
+linear regression,honest,14,86991.4993,123736.482,-0.1049
+linear regression,honest,15,57735.9163,70268.9325,0.2421
+linear regression,honest,16,46044.1117,59919.7088,-0.2905
+linear regression,honest,17,52065.2681,62939.7319,-0.4185
+linear regression,honest,18,72516.0701,89635.3339,0.2329
+linear regression,honest,19,69436.2599,135037.0627,-0.3067
+linear regression,honest,20,71460.5652,83450.0425,-0.7883
+linear regression,honest,21,60227.9837,73215.6453,0.3904
+linear regression,honest,22,49551.0211,61126.6348,-1.09
+linear regression,honest,23,67303.1199,102212.1556,-0.4558
+linear regression,honest,24,84930.8428,128415.6965,-0.0486
+linear regression,honest,25,54318.4046,68788.3055,0.2859
+linear regression,honest,26,39079.0382,46082.2005,0.334
+linear regression,honest,27,54888.5215,93369.4351,0.1033
+linear regression,honest,28,79964.9197,118921.1865,-0.1611
+linear regression,honest,29,55851.9787,72557.9841,0.1927
+linear regression,honest,30,56600.3079,72011.5014,-0.6431
+linear regression,honest,31,26499.3682,32525.1513,0.553
+linear regression,honest,32,62544.8276,96473.4202,-0.2614
+linear regression,honest,33,88436.1866,130635.4151,-0.2865
+linear regression,honest,34,85821.4642,101519.9959,-0.0453
+linear regression,honest,35,68632.3718,82601.7765,-0.4746
+linear regression,honest,36,70113.0868,100770.5779,-0.2059
+linear regression,honest,37,38184.7561,51074.242,0.5601
+linear regression,honest,38,58357.1958,107304.6774,-0.051
+linear regression,honest,39,62900.6366,74470.5372,0.2722
+linear regression,honest,40,43524.5702,55642.1787,-0.496
+linear regression,honest,41,59711.8735,77324.8092,-0.068
+linear regression,honest,42,70364.8401,104921.7048,-0.6336
+linear regression,honest,43,57818.812,110651.8636,-0.2079
+linear regression,honest,44,64845.6122,78687.0832,0.403
+linear regression,honest,45,66242.1716,114005.0963,0.2175
+linear regression,honest,46,76598.0758,116860.3408,-0.4767
+linear regression,honest,47,54869.4111,71295.0938,-0.2005
+linear regression,honest,48,60000.2827,71343.2346,-0.338
+linear regression,honest,49,34848.6724,45945.8506,0.5697
+decision tree (depth 2),honest,0,80142.4756,112205.72,-0.2301
+decision tree (depth 2),honest,1,47961.7445,61722.0964,-0.0254
+decision tree (depth 2),honest,2,67209.7,112261.3862,-0.2126
+decision tree (depth 2),honest,3,67607.6597,86727.081,-0.1956
+decision tree (depth 2),honest,4,41321.8412,52876.3915,0.4787
+decision tree (depth 2),honest,5,82411.5226,101099.6833,-0.3364
+decision tree (depth 2),honest,6,55327.7479,93424.904,-0.3221
+decision tree (depth 2),honest,7,73216.1605,118112.6618,0.0026
+decision tree (depth 2),honest,8,57962.049,71058.1599,0.1979
+decision tree (depth 2),honest,9,39952.1396,57612.819,-0.1056
+decision tree (depth 2),honest,10,61093.9602,73993.4614,-0.8853
+decision tree (depth 2),honest,11,50244.2651,61797.7517,0.2931
+decision tree (depth 2),honest,12,67820.4571,78627.8524,-1.5342
+decision tree (depth 2),honest,13,67538.2633,110008.8068,-0.0886
+decision tree (depth 2),honest,14,77619.55,119966.4546,-0.0386
+decision tree (depth 2),honest,15,62959.2587,76697.6841,0.097
+decision tree (depth 2),honest,16,45224.3694,54741.6927,-0.0771
+decision tree (depth 2),honest,17,53246.8469,65727.2472,-0.5469
+decision tree (depth 2),honest,18,77881.619,93862.7616,0.1588
+decision tree (depth 2),honest,19,70267.4964,131721.158,-0.2433
+decision tree (depth 2),honest,20,63562.1029,78857.1518,-0.5968
+decision tree (depth 2),honest,21,64176.0292,78997.2175,0.2903
+decision tree (depth 2),honest,22,52395.0625,59881.0634,-1.0057
+decision tree (depth 2),honest,23,73326.1285,114714.9643,-0.8337
+decision tree (depth 2),honest,24,84223.0711,128590.8185,-0.0515
+decision tree (depth 2),honest,25,60186.9866,75943.7225,0.1296
+decision tree (depth 2),honest,26,49798.1471,58590.0172,-0.0766
+decision tree (depth 2),honest,27,53254.4562,93363.7355,0.1034
+decision tree (depth 2),honest,28,71289.0276,113626.7686,-0.06
+decision tree (depth 2),honest,29,69264.9463,86858.9271,-0.1569
+decision tree (depth 2),honest,30,61898.2024,77315.3417,-0.8941
+decision tree (depth 2),honest,31,31883.5443,41110.4085,0.2858
+decision tree (depth 2),honest,32,45489.4899,87490.0793,-0.0374
+decision tree (depth 2),honest,33,87776.945,127086.043,-0.2176
+decision tree (depth 2),honest,34,105539.1264,121377.3238,-0.4942
+decision tree (depth 2),honest,35,65120.8434,80365.8843,-0.3958
+decision tree (depth 2),honest,36,65289.122,102478.0772,-0.2471
+decision tree (depth 2),honest,37,44002.9038,53879.7959,0.5104
+decision tree (depth 2),honest,38,68841.2387,110871.1767,-0.1221
+decision tree (depth 2),honest,39,86871.4391,93446.5013,-0.146
+decision tree (depth 2),honest,40,51785.1513,67865.2462,-1.2254
+decision tree (depth 2),honest,41,65298.7786,78127.3505,-0.0902
+decision tree (depth 2),honest,42,58790.3014,97506.6789,-0.4109
+decision tree (depth 2),honest,43,57966.495,107205.4854,-0.1339
+decision tree (depth 2),honest,44,66240.6464,84325.1801,0.3144
+decision tree (depth 2),honest,45,81902.3361,121249.1032,0.1149
+decision tree (depth 2),honest,46,65362.1518,107704.6894,-0.2544
+decision tree (depth 2),honest,47,48813.5,58074.8726,0.2035
+decision tree (depth 2),honest,48,59366.3222,74417.3913,-0.4558
+decision tree (depth 2),honest,49,32543.5826,44546.8841,0.5955
+decision tree (depth 3),honest,0,86482.3521,114076.7165,-0.2714
+decision tree (depth 3),honest,1,42710.5476,53153.4096,0.2396
+decision tree (depth 3),honest,2,66069.1367,114047.717,-0.2514
+decision tree (depth 3),honest,3,70546.5639,87571.737,-0.219
+decision tree (depth 3),honest,4,51789.2335,75030.3416,-0.0496
+decision tree (depth 3),honest,5,81249.2772,104910.2914,-0.439
+decision tree (depth 3),honest,6,57820.4838,98074.2094,-0.457
+decision tree (depth 3),honest,7,77373.4476,124291.4362,-0.1044
+decision tree (depth 3),honest,8,64467.1968,77227.4702,0.0526
+decision tree (depth 3),honest,9,44581.1413,57008.9821,-0.0826
+decision tree (depth 3),honest,10,64365.1801,74407.0826,-0.9064
+decision tree (depth 3),honest,11,56212.9226,75976.4916,-0.0685
+decision tree (depth 3),honest,12,54559.2914,66844.6617,-0.8316
+decision tree (depth 3),honest,13,73486.8493,109316.242,-0.075
+decision tree (depth 3),honest,14,79423.3304,125578.6711,-0.1381
+decision tree (depth 3),honest,15,72728.5149,87925.9534,-0.1867
+decision tree (depth 3),honest,16,48152.8495,69327.5258,-0.7275
+decision tree (depth 3),honest,17,54369.0356,66186.9758,-0.5687
+decision tree (depth 3),honest,18,72104.5725,90188.3703,0.2234
+decision tree (depth 3),honest,19,71051.2694,133465.8821,-0.2765
+decision tree (depth 3),honest,20,63838.7834,83750.0226,-0.8011
+decision tree (depth 3),honest,21,67440.2261,80739.0924,0.2586
+decision tree (depth 3),honest,22,22663.8461,30312.1406,0.486
+decision tree (depth 3),honest,23,76259.7435,112062.93,-0.7499
+decision tree (depth 3),honest,24,81554.4819,122305.3501,0.0488
+decision tree (depth 3),honest,25,62038.2446,78425.2913,0.0718
+decision tree (depth 3),honest,26,46121.2887,53965.2106,0.0867
+decision tree (depth 3),honest,27,72672.5417,113163.1994,-0.3172
+decision tree (depth 3),honest,28,77871.9205,118804.6753,-0.1588
+decision tree (depth 3),honest,29,66812.6695,88402.1381,-0.1983
+decision tree (depth 3),honest,30,57428.625,79053.6085,-0.9802
+decision tree (depth 3),honest,31,34163.6781,41856.0128,0.2597
+decision tree (depth 3),honest,32,52505.1325,87590.1835,-0.0398
+decision tree (depth 3),honest,33,81183.9033,124223.4189,-0.1633
+decision tree (depth 3),honest,34,108365.3139,122201.634,-0.5145
+decision tree (depth 3),honest,35,69086.3995,84640.653,-0.5483
+decision tree (depth 3),honest,36,63489.8283,96033.2344,-0.0951
+decision tree (depth 3),honest,37,44172.3542,55374.8807,0.4829
+decision tree (depth 3),honest,38,67773.0705,112408.8372,-0.1534
+decision tree (depth 3),honest,39,90019.6066,114418.4434,-0.7181
+decision tree (depth 3),honest,40,45351.3404,61641.5918,-0.836
+decision tree (depth 3),honest,41,60138.4964,80871.9338,-0.1682
+decision tree (depth 3),honest,42,69843.7455,99768.258,-0.4771
+decision tree (depth 3),honest,43,64289.4148,113642.441,-0.2741
+decision tree (depth 3),honest,44,52719.7121,79209.4661,0.3951
+decision tree (depth 3),honest,45,85861.0412,127381.3164,0.0231
+decision tree (depth 3),honest,46,76342.9817,115852.0167,-0.4513
+decision tree (depth 3),honest,47,54133.9106,74524.8344,-0.3117
+decision tree (depth 3),honest,48,54350.7194,74040.6001,-0.4411
+decision tree (depth 3),honest,49,33216.3625,50059.4393,0.4892
+decision tree (depth 4),honest,0,84144.9643,111601.9842,-0.2169
+decision tree (depth 4),honest,1,43014.55,52984.5794,0.2444
+decision tree (depth 4),honest,2,58072.4167,109684.5497,-0.1575
+decision tree (depth 4),honest,3,76097.9167,94386.0704,-0.4161
+decision tree (depth 4),honest,4,66181.2262,105366.5968,-1.0699
+decision tree (depth 4),honest,5,82513.4236,103113.722,-0.3902
+decision tree (depth 4),honest,6,70480.4742,106134.2364,-0.7063
+decision tree (depth 4),honest,7,82559.1625,143329.5845,-0.4687
+decision tree (depth 4),honest,8,93221.8065,140904.9673,-2.1538
+decision tree (depth 4),honest,9,40454.4444,66176.5122,-0.4587
+decision tree (depth 4),honest,10,65017.9167,82220.372,-1.3278
+decision tree (depth 4),honest,11,66551.7417,93138.3464,-0.6057
+decision tree (depth 4),honest,12,46159.1736,56618.3128,-0.314
+decision tree (depth 4),honest,13,83369.6139,117645.4298,-0.245
+decision tree (depth 4),honest,14,84813.9653,122609.0775,-0.0849
+decision tree (depth 4),honest,15,67120.1625,90741.7451,-0.2639
+decision tree (depth 4),honest,16,66896.7901,107188.3598,-3.1296
+decision tree (depth 4),honest,17,55001.9563,63931.919,-0.4636
+decision tree (depth 4),honest,18,80195.9113,103891.9749,-0.0305
+decision tree (depth 4),honest,19,69683.2194,135818.7387,-0.3219
+decision tree (depth 4),honest,20,77225.252,94990.9913,-1.3171
+decision tree (depth 4),honest,21,64886.4842,81073.6521,0.2525
+decision tree (depth 4),honest,22,36961.3375,46320.656,-0.2002
+decision tree (depth 4),honest,23,73019.3536,114029.0788,-0.8118
+decision tree (depth 4),honest,24,80237.2731,127610.2157,-0.0355
+decision tree (depth 4),honest,25,64008.1468,83161.5492,-0.0437
+decision tree (depth 4),honest,26,32233.4986,36694.7578,0.5777
+decision tree (depth 4),honest,27,77158.619,129370.2377,-0.7215
+decision tree (depth 4),honest,28,87659.8509,138636.5149,-0.578
+decision tree (depth 4),honest,29,72032.7208,93224.8331,-0.3327
+decision tree (depth 4),honest,30,65370.4074,93832.0642,-1.7898
+decision tree (depth 4),honest,31,40813.7536,46851.8164,0.0724
+decision tree (depth 4),honest,32,52494.4724,87855.3493,-0.0461
+decision tree (depth 4),honest,33,109357.3235,162792.707,-0.9979
+decision tree (depth 4),honest,34,82719.8333,95636.4554,0.0724
+decision tree (depth 4),honest,35,71911.066,87689.2647,-0.6618
+decision tree (depth 4),honest,36,70461.856,106634.639,-0.3503
+decision tree (depth 4),honest,37,50114.8652,62368.908,0.344
+decision tree (depth 4),honest,38,61386.683,107754.8532,-0.0599
+decision tree (depth 4),honest,39,93300.9025,144990.8098,-1.759
+decision tree (depth 4),honest,40,49576.2024,63875.6342,-0.9715
+decision tree (depth 4),honest,41,63381.9842,77589.8106,-0.0753
+decision tree (depth 4),honest,42,67275.1256,100052.8997,-0.4855
+decision tree (depth 4),honest,43,74569.9583,134302.4868,-0.7795
+decision tree (depth 4),honest,44,49653.5,76905.6248,0.4297
+decision tree (depth 4),honest,45,82551.0347,125158.2403,0.0569
+decision tree (depth 4),honest,46,71500.2575,116645.2223,-0.4713
+decision tree (depth 4),honest,47,66377.6979,87018.5463,-0.7884
+decision tree (depth 4),honest,48,74651.2,116189.442,-2.5488
+decision tree (depth 4),honest,49,40990.1167,55105.4622,0.381
+random forest,honest,0,87172.6267,117171.6959,-0.3413
+random forest,honest,1,41068.9685,51639.0599,0.2823
+random forest,honest,2,57642.1694,106023.3644,-0.0815
+random forest,honest,3,69804.5302,94260.6186,-0.4124
+random forest,honest,4,60339.2926,87028.8376,-0.4121
+random forest,honest,5,70085.302,90381.3168,-0.068
+random forest,honest,6,66265.2137,101846.0426,-0.5712
+random forest,honest,7,73600.8596,123948.4619,-0.0983
+random forest,honest,8,70198.1333,89955.4502,-0.2854
+random forest,honest,9,45021.0789,67232.9773,-0.5057
+random forest,honest,10,70249.9342,89453.847,-1.7554
+random forest,honest,11,46339.8712,62888.6186,0.2679
+random forest,honest,12,44806.8186,51812.9882,-0.1004
+random forest,honest,13,83695.9497,121332.1907,-0.3243
+random forest,honest,14,78914.2271,119605.7103,-0.0324
+random forest,honest,15,63747.8643,88314.4993,-0.1972
+random forest,honest,16,49799.5771,74253.4573,-0.9818
+random forest,honest,17,49855.5542,61978.0475,-0.3755
+random forest,honest,18,98951.1721,115837.9074,-0.2811
+random forest,honest,19,71132.9004,133837.8362,-0.2836
+random forest,honest,20,80170.2096,101444.7189,-1.6426
+random forest,honest,21,63935.6105,80154.3833,0.2693
+random forest,honest,22,43522.7409,58490.4424,-0.9136
+random forest,honest,23,63629.404,102066.8318,-0.4516
+random forest,honest,24,80776.0757,125612.4054,-0.0033
+random forest,honest,25,57043.266,76625.3226,0.1139
+random forest,honest,26,43260.3666,53677.2224,0.0964
+random forest,honest,27,64720.0271,107088.5525,-0.1796
+random forest,honest,28,85542.3865,124509.1494,-0.2728
+random forest,honest,29,60456.6364,86229.0043,-0.1402
+random forest,honest,30,56420.8423,84995.1387,-1.289
+random forest,honest,31,30644.2804,38287.4245,0.3806
+random forest,honest,32,56369.0897,95014.7867,-0.2236
+random forest,honest,33,90678.8128,135964.5415,-0.3936
+random forest,honest,34,86106.9904,98125.4042,0.0235
+random forest,honest,35,58886.0663,77213.4789,-0.2885
+random forest,honest,36,64647.5881,99287.8278,-0.1706
+random forest,honest,37,38921.365,54871.2776,0.4923
+random forest,honest,38,61457.063,106290.5092,-0.0313
+random forest,honest,39,78610.4304,96373.5061,-0.2189
+random forest,honest,40,45192.6056,58214.6415,-0.6375
+random forest,honest,41,62133.3504,77648.0491,-0.0769
+random forest,honest,42,67370.3442,102380.2828,-0.5554
+random forest,honest,43,66646.6491,115634.5938,-0.3192
+random forest,honest,44,59759.0728,81044.8445,0.3667
+random forest,honest,45,80793.2634,122331.7524,0.099
+random forest,honest,46,74186.5292,115189.8497,-0.4348
+random forest,honest,47,55930.3816,80915.3289,-0.5463
+random forest,honest,48,64257.686,86679.5013,-0.9751
+random forest,honest,49,38177.9756,51926.0344,0.4504
+linear regression,what_if,0,40822.2278,63441.6445,0.6068
+linear regression,what_if,1,18723.2278,23324.0195,0.8536
+linear regression,what_if,2,25753.6486,32596.5489,0.8978
+linear regression,what_if,3,35572.9765,49602.245,0.6089
+linear regression,what_if,4,19135.5315,23660.7299,0.8956
+linear regression,what_if,5,33829.3969,53193.131,0.6301
+linear regression,what_if,6,34764.2774,47464.67,0.6587
+linear regression,what_if,7,15478.9347,20265.1431,0.9706
+linear regression,what_if,8,25194.7991,31941.562,0.8379
+linear regression,what_if,9,22664.3715,36537.4595,0.5553
+linear regression,what_if,10,31772.9755,42804.0014,0.3691
+linear regression,what_if,11,20271.0657,25707.3587,0.8777
+linear regression,what_if,12,28305.5715,35106.9088,0.4948
+linear regression,what_if,13,37358.9094,63898.0929,0.6327
+linear regression,what_if,14,17709.541,22152.1129,0.9646
+linear regression,what_if,15,31597.228,39773.1926,0.7572
+linear regression,what_if,16,16618.2352,21129.2508,0.8395
+linear regression,what_if,17,29545.916,40964.2827,0.3991
+linear regression,what_if,18,36643.674,55062.6977,0.7105
+linear regression,what_if,19,28108.003,48079.6642,0.8344
+linear regression,what_if,20,24671.838,28835.1583,0.7865
+linear regression,what_if,21,34588.722,53011.1969,0.6804
+linear regression,what_if,22,22515.0016,28971.7183,0.5305
+linear regression,what_if,23,26884.9518,43292.4921,0.7388
+linear regression,what_if,24,17790.9576,22300.2161,0.9684
+linear regression,what_if,25,28398.881,48282.6049,0.6482
+linear regression,what_if,26,22703.7464,30976.0464,0.6991
+linear regression,what_if,27,33977.0713,49893.1897,0.744
+linear regression,what_if,28,36980.4435,46658.3456,0.8213
+linear regression,what_if,29,17783.5643,22105.1205,0.9251
+linear regression,what_if,30,23290.2321,27682.331,0.7572
+linear regression,what_if,31,20745.5593,24812.9184,0.7398
+linear regression,what_if,32,33143.7118,45357.5099,0.7212
+linear regression,what_if,33,16151.2711,23380.4908,0.9588
+linear regression,what_if,34,32496.0481,51982.4568,0.7259
+linear regression,what_if,35,25411.0378,28752.3233,0.8213
+linear regression,what_if,36,52137.3357,58667.8202,0.5913
+linear regression,what_if,37,22739.3581,28690.72,0.8612
+linear regression,what_if,38,16677.802,22259.46,0.9548
+linear regression,what_if,39,30035.7272,50615.9124,0.6638
+linear regression,what_if,40,15364.3889,19522.127,0.8158
+linear regression,what_if,41,31855.0074,43510.2293,0.6619
+linear regression,what_if,42,31512.8882,46521.048,0.6788
+linear regression,what_if,43,23044.2587,28203.0215,0.9215
+linear regression,what_if,44,33239.2088,51452.37,0.7447
+linear regression,what_if,45,14769.3856,18631.6703,0.9791
+linear regression,what_if,46,33908.1274,49607.7311,0.7339
+linear regression,what_if,47,13976.8941,18000.8215,0.9235
+linear regression,what_if,48,33368.6045,50421.8661,0.3317
+linear regression,what_if,49,30854.1353,44633.3457,0.5939
+decision tree (depth 2),what_if,0,63045.9991,71720.7533,0.4974
+decision tree (depth 2),what_if,1,39648.0399,55015.2886,0.1853
+decision tree (depth 2),what_if,2,49401.9278,58187.033,0.6742
+decision tree (depth 2),what_if,3,57816.3796,70516.6914,0.2096
+decision tree (depth 2),what_if,4,33141.7069,40689.3844,0.6913
+decision tree (depth 2),what_if,5,61840.1042,79510.3043,0.1734
+decision tree (depth 2),what_if,6,40723.7318,51277.4204,0.6017
+decision tree (depth 2),what_if,7,55657.2986,85709.2614,0.4748
+decision tree (depth 2),what_if,8,46516.1016,56163.2601,0.4989
+decision tree (depth 2),what_if,9,45096.0682,53893.2759,0.0325
+decision tree (depth 2),what_if,10,40111.5242,48017.5207,0.2061
+decision tree (depth 2),what_if,11,48455.1801,60456.8021,0.3235
+decision tree (depth 2),what_if,12,25196.5864,30320.7363,0.6231
+decision tree (depth 2),what_if,13,57497.8699,78200.4482,0.4499
+decision tree (depth 2),what_if,14,72409.0583,93039.7296,0.3753
+decision tree (depth 2),what_if,15,49692.3472,60767.9731,0.4332
+decision tree (depth 2),what_if,16,37881.4881,48134.1394,0.1672
+decision tree (depth 2),what_if,17,36883.4785,41537.016,0.3822
+decision tree (depth 2),what_if,18,83886.7008,105236.5798,-0.0574
+decision tree (depth 2),what_if,19,67997.0833,118187.3705,-0.0009
+decision tree (depth 2),what_if,20,45056.4598,54719.7442,0.2311
+decision tree (depth 2),what_if,21,74509.8333,93158.9731,0.013
+decision tree (depth 2),what_if,22,34447.6499,45670.1315,-0.1667
+decision tree (depth 2),what_if,23,42754.9798,51458.2694,0.631
+decision tree (depth 2),what_if,24,47226.8889,62946.8489,0.748
+decision tree (depth 2),what_if,25,55480.9729,78972.0215,0.0588
+decision tree (depth 2),what_if,26,37975.3422,52858.9194,0.1237
+decision tree (depth 2),what_if,27,40356.8964,53458.4511,0.7061
+decision tree (depth 2),what_if,28,53212.8062,63040.3685,0.6737
+decision tree (depth 2),what_if,29,45923.525,56804.0676,0.5052
+decision tree (depth 2),what_if,30,33994.7464,47667.8208,0.28
+decision tree (depth 2),what_if,31,33770.6458,39293.8497,0.3476
+decision tree (depth 2),what_if,32,49168.2242,58174.8408,0.5413
+decision tree (depth 2),what_if,33,47876.6591,60576.5448,0.7234
+decision tree (depth 2),what_if,34,89187.9316,105464.2159,-0.1281
+decision tree (depth 2),what_if,35,62163.0944,77981.1628,-0.3142
+decision tree (depth 2),what_if,36,54968.2839,71688.343,0.3897
+decision tree (depth 2),what_if,37,43146.7522,59019.9629,0.4126
+decision tree (depth 2),what_if,38,50772.0863,62003.4258,0.6491
+decision tree (depth 2),what_if,39,51303.364,69621.2004,0.3639
+decision tree (depth 2),what_if,40,30055.75,36827.063,0.3447
+decision tree (depth 2),what_if,41,58180.4167,67639.1766,0.1828
+decision tree (depth 2),what_if,42,55945.2052,79259.12,0.0678
+decision tree (depth 2),what_if,43,35173.3167,46535.5175,0.7864
+decision tree (depth 2),what_if,44,53348.1,71422.5131,0.5082
+decision tree (depth 2),what_if,45,37305.4097,57135.4314,0.8035
+decision tree (depth 2),what_if,46,60936.9646,72053.0779,0.4386
+decision tree (depth 2),what_if,47,56796.0185,68306.9689,-0.1019
+decision tree (depth 2),what_if,48,50751.7109,61293.3866,0.0124
+decision tree (depth 2),what_if,49,42959.3917,53501.8046,0.4165
+decision tree (depth 3),what_if,0,61736.5253,72620.1205,0.4848
+decision tree (depth 3),what_if,1,33135.1012,43178.3035,0.4982
+decision tree (depth 3),what_if,2,46829.8272,57634.0005,0.6804
+decision tree (depth 3),what_if,3,61430.7222,71117.5616,0.196
+decision tree (depth 3),what_if,4,46033.9787,60580.5158,0.3158
+decision tree (depth 3),what_if,5,61499.3333,77342.269,0.2179
+decision tree (depth 3),what_if,6,32623.2004,38744.3736,0.7726
+decision tree (depth 3),what_if,7,57105.9924,77587.2119,0.5696
+decision tree (depth 3),what_if,8,47894.047,57918.4637,0.4671
+decision tree (depth 3),what_if,9,43680.4,59573.0689,-0.1821
+decision tree (depth 3),what_if,10,40862.6567,46397.9212,0.2587
+decision tree (depth 3),what_if,11,43030.4881,52841.7124,0.4832
+decision tree (depth 3),what_if,12,30127.6923,34849.0932,0.5022
+decision tree (depth 3),what_if,13,44639.5194,67868.9076,0.5857
+decision tree (depth 3),what_if,14,75317.996,92826.7465,0.3781
+decision tree (depth 3),what_if,15,62001.9767,75423.4519,0.1268
+decision tree (depth 3),what_if,16,53642.7448,61539.5598,-0.3612
+decision tree (depth 3),what_if,17,42123.2278,47719.117,0.1846
+decision tree (depth 3),what_if,18,100011.2528,114661.4176,-0.2552
+decision tree (depth 3),what_if,19,63656.5788,116413.9582,0.0289
+decision tree (depth 3),what_if,20,42141.9213,52583.8662,0.29
+decision tree (depth 3),what_if,21,62883.7153,91013.9763,0.0579
+decision tree (depth 3),what_if,22,34513.8781,44300.1194,-0.0977
+decision tree (depth 3),what_if,23,25342.8855,34112.3363,0.8379
+decision tree (depth 3),what_if,24,39517.8947,50506.744,0.8378
+decision tree (depth 3),what_if,25,54772.131,76265.4274,0.1222
+decision tree (depth 3),what_if,26,36593.5665,46548.9331,0.3204
+decision tree (depth 3),what_if,27,35325.325,40699.3289,0.8296
+decision tree (depth 3),what_if,28,50557.8451,62120.1729,0.6832
+decision tree (depth 3),what_if,29,48576.8925,64031.7882,0.3713
+decision tree (depth 3),what_if,30,35496.5478,54949.1454,0.0433
+decision tree (depth 3),what_if,31,37402.8,43579.7882,0.1975
+decision tree (depth 3),what_if,32,41831.0379,47514.8944,0.694
+decision tree (depth 3),what_if,33,54554.9266,62212.9818,0.7082
+decision tree (depth 3),what_if,34,82219.3968,113611.7312,-0.3091
+decision tree (depth 3),what_if,35,58648.8095,72081.8745,-0.1229
+decision tree (depth 3),what_if,36,61557.1984,82194.5862,0.1977
+decision tree (depth 3),what_if,37,41704.162,51415.4747,0.5542
+decision tree (depth 3),what_if,38,60325.9681,70592.4336,0.5451
+decision tree (depth 3),what_if,39,51762.2626,71070.7615,0.3371
+decision tree (depth 3),what_if,40,38624.5876,51025.474,-0.258
+decision tree (depth 3),what_if,41,62840.1122,70293.2553,0.1174
+decision tree (depth 3),what_if,42,55573.9,75782.3414,0.1478
+decision tree (depth 3),what_if,43,31413.5978,42430.6097,0.8224
+decision tree (depth 3),what_if,44,54654.1455,73061.7607,0.4853
+decision tree (depth 3),what_if,45,57731.2361,79973.8517,0.6149
+decision tree (depth 3),what_if,46,51564.7798,61265.4399,0.5941
+decision tree (depth 3),what_if,47,53023.0546,64574.8775,0.0152
+decision tree (depth 3),what_if,48,39442.2831,56522.4738,0.1602
+decision tree (depth 3),what_if,49,39889.6333,46939.0236,0.5509
+decision tree (depth 4),what_if,0,54204.5127,64566.7597,0.5927
+decision tree (depth 4),what_if,1,40990.0972,52303.5249,0.2637
+decision tree (depth 4),what_if,2,41680.9573,52942.8899,0.7303
+decision tree (depth 4),what_if,3,61615.2889,75702.0522,0.089
+decision tree (depth 4),what_if,4,50885.7556,62902.8801,0.2623
+decision tree (depth 4),what_if,5,68379.4972,87657.1418,-0.0046
+decision tree (depth 4),what_if,6,34017.631,36828.6588,0.7945
+decision tree (depth 4),what_if,7,56148.7475,75092.3916,0.5969
+decision tree (depth 4),what_if,8,44112.9338,52617.6548,0.5602
+decision tree (depth 4),what_if,9,49335.981,60013.1037,-0.1997
+decision tree (depth 4),what_if,10,29950.2236,36796.0354,0.5338
+decision tree (depth 4),what_if,11,44785.0177,50195.9968,0.5336
+decision tree (depth 4),what_if,12,35025.6812,38803.163,0.3828
+decision tree (depth 4),what_if,13,46929.3598,69906.7011,0.5604
+decision tree (depth 4),what_if,14,77577.4211,98737.5044,0.2964
+decision tree (depth 4),what_if,15,59360.7843,76566.2757,0.1001
+decision tree (depth 4),what_if,16,60177.0437,68272.2269,-0.6753
+decision tree (depth 4),what_if,17,36903.6667,42580.4979,0.3508
+decision tree (depth 4),what_if,18,103190.1389,121692.9989,-0.4139
+decision tree (depth 4),what_if,19,72563.1802,113026.9311,0.0846
+decision tree (depth 4),what_if,20,33132.6219,41920.9916,0.5487
+decision tree (depth 4),what_if,21,49742.1125,69846.5273,0.4452
+decision tree (depth 4),what_if,22,26770.9714,33903.2073,0.3571
+decision tree (depth 4),what_if,23,53442.0905,65518.6226,0.4018
+decision tree (depth 4),what_if,24,37646.9184,46307.0572,0.8636
+decision tree (depth 4),what_if,25,53280.0189,70006.7859,0.2604
+decision tree (depth 4),what_if,26,36651.4896,47728.6123,0.2856
+decision tree (depth 4),what_if,27,41830.4556,52354.1779,0.7181
+decision tree (depth 4),what_if,28,45303.7698,56088.0401,0.7417
+decision tree (depth 4),what_if,29,47983.1577,60249.6314,0.4434
+decision tree (depth 4),what_if,30,37031.3304,49188.0065,0.2334
+decision tree (depth 4),what_if,31,37795.0451,44524.2432,0.1623
+decision tree (depth 4),what_if,32,37835.9375,43928.0772,0.7385
+decision tree (depth 4),what_if,33,47130.7226,54754.0308,0.774
+decision tree (depth 4),what_if,34,81049.7875,106562.0244,-0.1517
+decision tree (depth 4),what_if,35,56853.2619,72465.7127,-0.1349
+decision tree (depth 4),what_if,36,50839.3139,64055.1314,0.5128
+decision tree (depth 4),what_if,37,40726.6222,52050.6092,0.5431
+decision tree (depth 4),what_if,38,49628.5259,59144.6978,0.6807
+decision tree (depth 4),what_if,39,44364.6019,65927.8605,0.4296
+decision tree (depth 4),what_if,40,36087.5074,47152.1864,-0.0743
+decision tree (depth 4),what_if,41,62074.6465,68006.6526,0.1739
+decision tree (depth 4),what_if,42,59759.6733,78270.7525,0.0909
+decision tree (depth 4),what_if,43,28720.4973,37799.8165,0.859
+decision tree (depth 4),what_if,44,56133.9731,74251.6951,0.4684
+decision tree (depth 4),what_if,45,42002.9611,54726.238,0.8197
+decision tree (depth 4),what_if,46,41269.8438,50090.1641,0.7287
+decision tree (depth 4),what_if,47,42446.0212,58188.4906,0.2003
+decision tree (depth 4),what_if,48,43392.1997,64954.8014,-0.1091
+decision tree (depth 4),what_if,49,34801.9537,40017.6213,0.6736
+random forest,what_if,0,49198.3599,62817.2929,0.6145
+random forest,what_if,1,29174.4626,37862.3037,0.6142
+random forest,what_if,2,40117.8178,54394.0149,0.7153
+random forest,what_if,3,44796.0982,55188.3609,0.5159
+random forest,what_if,4,21061.2229,24989.574,0.8836
+random forest,what_if,5,49562.1681,65004.1579,0.4475
+random forest,what_if,6,28471.8342,40026.7862,0.7573
+random forest,what_if,7,48036.9206,74399.2612,0.6043
+random forest,what_if,8,36086.141,43297.5103,0.7022
+random forest,what_if,9,38242.3543,46439.965,0.2816
+random forest,what_if,10,32538.8391,42310.2636,0.3836
+random forest,what_if,11,36332.8873,41831.2481,0.6761
+random forest,what_if,12,21779.3086,26084.3263,0.7211
+random forest,what_if,13,46799.1373,70571.8125,0.552
+random forest,what_if,14,47885.9164,74258.3964,0.602
+random forest,what_if,15,49115.3789,60770.1019,0.4331
+random forest,what_if,16,26660.74,32485.1055,0.6207
+random forest,what_if,17,24390.8164,30449.8036,0.668
+random forest,what_if,18,66766.7527,84935.3159,0.3112
+random forest,what_if,19,40283.2422,68160.8462,0.6671
+random forest,what_if,20,35245.3799,46311.0203,0.4493
+random forest,what_if,21,50360.8224,73527.5699,0.3852
+random forest,what_if,22,25033.91,33136.7252,0.3858
+random forest,what_if,23,43695.3665,51292.2089,0.6334
+random forest,what_if,24,41282.7651,53822.8838,0.8158
+random forest,what_if,25,40338.6125,63607.6988,0.3894
+random forest,what_if,26,32611.3004,40390.5338,0.4884
+random forest,what_if,27,31813.8954,47500.3228,0.7679
+random forest,what_if,28,42893.0779,54240.8882,0.7585
+random forest,what_if,29,37007.8134,46789.6302,0.6643
+random forest,what_if,30,24759.5014,39197.7349,0.5132
+random forest,what_if,31,23212.5703,31654.2903,0.5766
+random forest,what_if,32,33452.8573,45664.6859,0.7174
+random forest,what_if,33,45836.9448,58206.6223,0.7446
+random forest,what_if,34,56168.8256,73915.5347,0.4459
+random forest,what_if,35,45655.255,59363.8008,0.2384
+random forest,what_if,36,37878.2322,53287.7617,0.6628
+random forest,what_if,37,27935.9719,31316.9228,0.8346
+random forest,what_if,38,32705.9327,45567.9864,0.8105
+random forest,what_if,39,45335.8502,63637.011,0.4685
+random forest,what_if,40,31117.0136,38199.3731,0.2949
+random forest,what_if,41,51295.1212,61683.6843,0.3204
+random forest,what_if,42,30325.4939,42244.1808,0.7352
+random forest,what_if,43,26873.5324,41630.874,0.829
+random forest,what_if,44,39959.1682,63121.217,0.6158
+random forest,what_if,45,50519.3772,71865.9411,0.6891
+random forest,what_if,46,49654.5291,60971.149,0.598
+random forest,what_if,47,29695.6637,39242.3501,0.6363
+random forest,what_if,48,37993.48,55521.9814,0.1896
+random forest,what_if,49,34389.5482,40647.6935,0.6632
+linear regression,leaky,0,0.0,0.0,1.0
+linear regression,leaky,1,0.0,0.0,1.0
+linear regression,leaky,2,0.0,0.0,1.0
+linear regression,leaky,3,0.0,0.0,1.0
+linear regression,leaky,4,0.0,0.0,1.0
+linear regression,leaky,5,0.0,0.0,1.0
+linear regression,leaky,6,0.0,0.0,1.0
+linear regression,leaky,7,0.0,0.0,1.0
+linear regression,leaky,8,0.0,0.0,1.0
+linear regression,leaky,9,0.0,0.0,1.0
+linear regression,leaky,10,0.0,0.0,1.0
+linear regression,leaky,11,0.0,0.0,1.0
+linear regression,leaky,12,0.0,0.0,1.0
+linear regression,leaky,13,0.0,0.0,1.0
+linear regression,leaky,14,0.0,0.0,1.0
+linear regression,leaky,15,0.0,0.0,1.0
+linear regression,leaky,16,0.0,0.0,1.0
+linear regression,leaky,17,0.0,0.0,1.0
+linear regression,leaky,18,0.0,0.0,1.0
+linear regression,leaky,19,0.0,0.0,1.0
+linear regression,leaky,20,0.0,0.0,1.0
+linear regression,leaky,21,0.0,0.0,1.0
+linear regression,leaky,22,0.0,0.0,1.0
+linear regression,leaky,23,0.0,0.0,1.0
+linear regression,leaky,24,0.0,0.0,1.0
+linear regression,leaky,25,0.0,0.0,1.0
+linear regression,leaky,26,0.0,0.0,1.0
+linear regression,leaky,27,0.0,0.0,1.0
+linear regression,leaky,28,0.0,0.0,1.0
+linear regression,leaky,29,0.0,0.0,1.0
+linear regression,leaky,30,0.0,0.0,1.0
+linear regression,leaky,31,0.0,0.0,1.0
+linear regression,leaky,32,0.0,0.0,1.0
+linear regression,leaky,33,0.0,0.0,1.0
+linear regression,leaky,34,0.0,0.0,1.0
+linear regression,leaky,35,0.0,0.0,1.0
+linear regression,leaky,36,0.0,0.0,1.0
+linear regression,leaky,37,0.0,0.0,1.0
+linear regression,leaky,38,0.0,0.0,1.0
+linear regression,leaky,39,0.0,0.0,1.0
+linear regression,leaky,40,0.0,0.0,1.0
+linear regression,leaky,41,0.0,0.0,1.0
+linear regression,leaky,42,0.0,0.0,1.0
+linear regression,leaky,43,0.0,0.0,1.0
+linear regression,leaky,44,0.0,0.0,1.0
+linear regression,leaky,45,0.0,0.0,1.0
+linear regression,leaky,46,0.0,0.0,1.0
+linear regression,leaky,47,0.0,0.0,1.0
+linear regression,leaky,48,0.0,0.0,1.0
+linear regression,leaky,49,0.0,0.0,1.0
