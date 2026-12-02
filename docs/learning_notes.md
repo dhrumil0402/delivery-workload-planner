@@ -809,3 +809,47 @@ Because the model predicts the weekday average. Only Monday's average
 below the quiet threshold (247,949). This is honest: the calendar alone
 cannot tell a quiet Thursday from a busy one. A planner gets "Mondays are
 busy", plus a wide range that shows how uncertain the rest is.
+
+## Phase 7: Testing and evidence (2 Dec 2026)
+
+### What was done
+
+- Ran the full test suite and tested the app by hand (13 cases: every
+  weekday, the what-if mode, very large, zero and negative inputs).
+- Wrote `docs/testing.md`: what the automated tests check and why, the
+  manual cases and results, the results table, the Phase 5 findings, and
+  the limitations and improvements.
+- Fresh-install check on my own laptop: cloned the repo into an empty
+  folder, made a new virtual environment, installed `requirements.txt`, ran
+  the tests and started the app. The output is in
+  `docs/fresh_install_log.txt`.
+
+### Real results
+
+- `pytest`: **123 passed, 0 failed** (32.4 s on the fresh install).
+- App health check on the fresh install: `ok`.
+- Manual tests: 13 / 13 behaved as expected, with three findings:
+  - **F1:** the what-if model extrapolates. Banking 2 = 1,000,000 gives
+    1,517,116 orders. The app shows a warning.
+  - **F2:** the honest model never says "quiet". Even Friday's average
+    (263,348) is above the quiet line (247,949).
+  - **F3:** the week of the month does not change the honest forecast.
+
+### Questions the teacher might ask
+
+**How do you know your project works on another computer?**
+I did a fresh install: a clean clone, a new virtual environment and only
+`requirements.txt`. All 123 tests passed and the app started. The versions
+are pinned, so the same packages get installed every time.
+
+**What is the most important test?**
+The leakage tests. One checks that the honest and what-if feature sets
+never contain the breakdown columns. Another checks that the leaky model
+gets almost zero error, which proves why those columns are banned. If a
+leaky column slipped in, the results would look perfect but be useless.
+
+**Did testing find any problems?**
+Yes. The what-if model is a straight line, so huge inputs give huge
+forecasts (1,000,000 in banking 2 gives about 1.5 million orders). I did
+not hide it: the app warns when an input is outside the historical range.
+A fix would be to limit the inputs to the range seen in the data.
