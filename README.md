@@ -11,7 +11,7 @@ This README is filled in phase by phase; installation and results come later.
 
 ```
 python -m venv .venv
-.venv\Scriptsctivate          # macOS/Linux: source .venv/bin/activate
+.venv\Scripts\activate           # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 pytest                           # all tests
 streamlit run app/app.py         # the app (uses the saved models in models/)
