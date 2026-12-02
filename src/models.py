@@ -7,15 +7,16 @@ copy it, fit it on the training part of a fold and predict the test part.
 import numpy as np
 from sklearn.base import BaseEstimator, RegressorMixin
 from sklearn.ensemble import RandomForestRegressor
-from sklearn.linear_model import LinearRegression
+from sklearn.linear_model import LinearRegression, Ridge
 from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import FunctionTransformer
+from sklearn.preprocessing import FunctionTransformer, StandardScaler
 from sklearn.tree import DecisionTreeRegressor
 
 from src.data import one_hot_calendar
 
 RANDOM_STATE = 42
 TREE_DEPTHS = [2, 3, 4]
+RIDGE_ALPHAS = [0.1, 1, 10, 100]
 
 
 class MeanBaseline(BaseEstimator, RegressorMixin):
@@ -50,9 +51,37 @@ class WeekdayMeanBaseline(BaseEstimator, RegressorMixin):
         )
 
 
+class SameAsTodayBaseline(BaseEstimator, RegressorMixin):
+    """Phase 5 baseline: tomorrow will be the same as today.
+
+    The prediction for a day is simply the previous day's total, which is in
+    the yesterday_orders column. Nothing is learned from the training data.
+    """
+
+    def fit(self, X, y):
+        return self
+
+    def predict(self, X):
+        return np.asarray(X["yesterday_orders"], dtype=float)
+
+
 def linear_regression():
     """Linear regression on one-hot calendar columns (plus any other columns)."""
     return make_pipeline(FunctionTransformer(one_hot_calendar), LinearRegression())
+
+
+def ridge(alpha):
+    """Linear regression with a penalty on large coefficients.
+
+    The columns are scaled first (mean 0, std 1), because the penalty treats
+    every coefficient the same: without scaling, a column measured in
+    hundreds of thousands (yesterday's orders) would be penalised very
+    differently from a 0/1 weekday column. alpha = 0 would be plain linear
+    regression; a larger alpha pulls the coefficients more towards 0.
+    """
+    return make_pipeline(
+        FunctionTransformer(one_hot_calendar), StandardScaler(), Ridge(alpha=alpha)
+    )
 
 
 def decision_tree(max_depth):

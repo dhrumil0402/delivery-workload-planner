@@ -555,3 +555,161 @@ On sudden busy days. The biggest error is day 33, a Tuesday with 616,453
 orders, predicted as 276,990. The 10 worst days cause 46% of all the error.
 Week 1 of the month is the hardest (MAE 98,032). The model has no
 information that could warn about a spike, only the weekday.
+
+---
+
+## Phase 5: Going deeper (2 Dec 2026)
+
+Answers the teacher's three questions: is the model reliable, are the
+assumptions met, are there better techniques?
+
+### What was built
+
+- `src/deeper.py` (`python -m src.deeper`): learning curves, fold spread,
+  residual checks, tree depth curve, Ridge, lag features and time-ordered
+  evaluation. It adds the Phase 5 rows to `reports/results.csv` and
+  `reports/fold_scores.csv`.
+- `notebooks/02_going_deeper.ipynb`: runs the code and explains every result,
+  with a written conclusion for each part.
+- New building blocks:
+  - `add_lag_features()` in `src/data.py`: `yesterday_orders` (shift by one
+    row) and `last_3_days_avg`
+  - new feature sets `lag` and `lag_3`
+  - `SameAsTodayBaseline` ("tomorrow = today") and `ridge(alpha)` in
+    `src/models.py`
+  - `time_splitter()` (`TimeSeriesSplit`, 5 folds) in `src/evaluate.py`
+- `reports/results.csv` now has the columns `phase`, `evaluation`
+  (`k-fold` or `time-ordered`), `rows` and `folds`.
+- Six figures, `10_learning_curves.png` to `15_kfold_vs_time_ordered.png`.
+- `tests/test_deeper.py` (9 tests). They check that:
+  - the lag on row N is the total of row N-1, never row N
+  - every time-ordered split trains only on earlier rows
+  - the "same as today" baseline is correct on a hand-made example
+
+### Real results
+
+**Part A: Is the model reliable?**
+
+- **Learning curve (weekday average).** Validation MAE at 20 / 30 / 40 / 50
+  training days: 67,835 / 62,717 / 60,947 / 60,592. Training MAE:
+  50,126 / 52,660 / 53,730 / 54,002.
+  - The curve has flattened: only 355 orders better from 40 to 50 days.
+  - Training and validation error are close, so the model does not overfit.
+  - More days of the same calendar data would not help much.
+  - Honest linear regression starts worse (78,531 at 20 days) and only just
+    catches up (61,175).
+  - The what-if model is still improving (29,236 → 26,176), so more data
+    would help it.
+- **Stability.** The weekday average's MAE across the 50 folds ranges from
+  **31,408 to 83,309** (middle half 51,507–67,913). One train/test split
+  could have reported almost any number in that range.
+- **In planner terms.** MAE 60,349 on an average day of 300,873 orders is
+  **20%**.
+  - The median miss is 43,215: half of the days are off by less than that.
+  - 70% of days are within ±60,349 and 63% within ±20%.
+  - The worst day was off by 339,463.
+
+Conclusion A: **stable but not precise.** It is reliable for "Mondays are
+busier", not for predicting a specific spike day.
+
+**Part B: Are the assumptions met?** (linear regression, out-of-fold
+residuals)
+
+| Check | Honest | What-if | Verdict |
+|---|---|---|---|
+| Funnel: corr(\|residual\|, predicted) | 0.069 | 0.025 | No funnel |
+| Curve in residuals vs predicted | none seen | none seen | No sign of non-linearity (weak check for honest: few distinct predictions) |
+| Skewness (normal = 0) | 1.740 | 1.307 | **Not normal**: long right tail |
+| Excess kurtosis (normal = 0) | 5.213 | 5.765 | **Not normal**: a few extreme misses |
+| Lag-1 autocorrelation of residuals | 0.225 | −0.109 | Weak runs (honest), borderline vs the rough ±2/√60 = ±0.26 limit |
+
+- **Normality is not met because of spike days.** So the app's error range
+  uses the cross-validated MAE, not "±1.96 × std". This is also why RMSE
+  (81,690) is much bigger than MAE (60,349).
+- **Errors come in weak runs.** Block 2 is mostly above zero, and days 50–56
+  are all below. Those are the month-level shifts found in Phase 4.
+- **Why it matters.** k-fold puts days after the test day into training. If
+  neighbouring days are related, the model learns the week's level from
+  days a planner would not have yet, so k-fold can be too optimistic.
+- **Decision tree, max_depth 1 to 6:**
+  - training MAE falls (54,531 → 37,648)
+  - validation MAE rises (59,133 → 72,496)
+  - the gap grows from 4,602 to 34,848, which is overfitting
+
+  The best tree is depth 1, "is it Monday?". It is 1,216 better than the
+  weekday average, but the spread is ±6,200 and it wins only 28 of 50
+  folds, so the difference is noise.
+
+**Part C: Are there better techniques?** (the same 57 days for every model;
+the first 3 days are dropped because they have no 3-day history)
+
+| Model | k-fold (50 folds) | Time-ordered (5 folds) | Change |
+|---|---|---|---|
+| **weekday average** | 55,461 | **57,284** | +1,823 |
+| same as today (new baseline) | 81,664 | 86,237 | +4,573 |
+| mean baseline | 61,248 | 64,624 | +3,376 |
+| linear regression (honest) | 54,009 | 60,277 | +6,268 |
+| ridge α=10 (honest) | 52,340 | 64,019 | +11,679 |
+| linear regression + yesterday | 52,838 | 70,840 | +18,002 |
+| linear regression + yesterday + 3-day avg | 54,005 | 67,887 | +13,882 |
+| random forest (honest) | 54,054 | 60,390 | +6,336 |
+| linear regression (what-if) | 25,183 | 28,835 | +3,652 |
+
+- **Ridge** (α = 0.1, 1, 10, 100):
+  - k-fold: α=10 is 1,669 better than plain linear regression, but it wins
+    only 27/50 folds (±7,641), which is noise.
+  - Time-ordered: Ridge is worse than plain linear regression.
+  - α=100 underfits (honest 58,356; what-if 44,691).
+  - Shrinking can help on small data by calming coefficients that rest on
+    few days, but here there was little to gain.
+- **Lag features:**
+  - Today's total correlates only **0.099** with yesterday's and 0.089
+    with the 3-day average.
+  - "Same as today" is the worst model in the project.
+  - The yesterday model looks best in k-fold (52,838) but collapses
+    time-ordered (70,840; worse than the weekday average in 3 of 5 folds).
+- **k-fold vs time-ordered:**
+  - Every model gets worse when it can only learn from the past.
+  - The simplest model loses least (+1,823) and flexible or lag models lose
+    most (+13,000 to +22,000), so k-fold flattered them.
+  - Part of the gap is also fewer training days in the early time-ordered
+    folds (the first trains on only 12 days).
+  - With 5 folds, time-ordered scores are noisy. The weekday folds were
+    35,359 / 77,993 / 65,420 / 54,287 / 53,360.
+
+**Decision: keep the weekday average.**
+- Under time-ordered evaluation, which is closest to real use, it is the
+  best honest model (57,284).
+- Under k-fold some models are about 1,500–3,100 orders better. They win
+  only 31–33 of 50 folds, with a spread of about ±10,000.
+- Nothing is better by more than the spread between folds.
+- No retraining is needed, and the app does not need a "yesterday's orders"
+  input.
+
+### Questions the teacher might ask
+
+**Is your model reliable?**
+It is stable but not precise. It does not overfit: at 50 training days, training
+error is 54,002 and validation error is 60,592, and the learning curve is flat.
+So more of the same data would not help much. But one test score can vary from
+31,408 to 83,309, so I always report the mean over 50 folds. The typical error is
+about 60,000 orders on a 300,000-order day (20%).
+
+**Did you check the assumptions?**
+Yes, on out-of-fold residuals of the linear regression.
+- No funnel and no curve.
+- The errors are not normal: skewness 1.74, because of a few spike days. So my
+  error range comes from the cross-validated MAE, not from a normal formula.
+- Errors show weak runs (lag-1 correlation 0.225). That warned me that
+  k-fold may be optimistic, so I re-tested with time-ordered splits.
+- For the tree, I showed that validation error rises from depth 1 to depth 6
+  while training error falls. That is overfitting.
+
+**Did you try anything better?**
+Yes, three things:
+- Ridge regression did not help beyond the noise.
+- Yesterday's orders carry almost no information (correlation 0.099), and
+  "tomorrow = today" was the worst model of all.
+- Testing every model on the future instead of shuffled folds showed that the
+  models that looked slightly better in k-fold were worse in real use. The
+  weekday average was the best honest model there, so I kept it.

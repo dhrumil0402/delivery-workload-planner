@@ -108,4 +108,4 @@ def test_processed_file_matches_cleaning(df):
 
 
 def test_every_feature_set_is_listed():
-    assert set(FEATURE_SETS) == {"honest", "what_if", "leaky"}
+    assert set(FEATURE_SETS) == {"honest", "what_if", "leaky", "lag", "lag_3"}

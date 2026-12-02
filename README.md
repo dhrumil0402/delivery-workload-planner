@@ -82,6 +82,22 @@ and not quantities.
 (error analysis and figures), `python -m src.train` (saves the models to
 `models/`).
 
+## Going deeper (Phase 5)
+
+`notebooks/02_going_deeper.ipynb` answers the teacher's three questions
+(`python -m src.deeper` reproduces the numbers and figures):
+
+- **Reliable?** Stable but not precise: the learning curve is flat by 40–50
+  days, but one fold's MAE ranges from 31,408 to 83,309, so only the mean of
+  50 folds is reported.
+- **Assumptions?** No funnel or curve in the residuals; residuals are not
+  normal (spike days) and show weak runs over time (lag-1 correlation 0.225).
+- **Better techniques?** Ridge, lag features (yesterday's orders) and a
+  "same as today" baseline were tried and evaluated with both k-fold and
+  time-ordered splits (`TimeSeriesSplit`). Nothing beat the weekday average
+  by more than the spread; under time-ordered evaluation it is the best
+  honest model (MAE 57,284 on the same 57 days). The final model is unchanged.
+
 ## Limitations
 
 - Only 60 working days (about three months) from one Brazilian company.

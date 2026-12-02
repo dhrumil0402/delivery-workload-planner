@@ -24,6 +24,7 @@ MUTED = "#666666"
 
 def paired_difference(folds, model_a, set_a, model_b, set_b):
     """Fold-by-fold MAE of A minus B (same 50 splits). Negative = A is better."""
+    folds = folds[folds["evaluation"] == "k-fold"]
     a = folds[(folds["model"] == model_a) & (folds["feature_set"] == set_a)]["mae"].to_numpy()
     b = folds[(folds["model"] == model_b) & (folds["feature_set"] == set_b)]["mae"].to_numpy()
     diff = a - b

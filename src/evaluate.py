@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from sklearn.base import clone
-from sklearn.model_selection import RepeatedKFold
+from sklearn.model_selection import RepeatedKFold, TimeSeriesSplit
 
 from src.data import PROJECT_ROOT, get_features, get_target, load_processed
 from src.models import RANDOM_STATE, baseline_models, candidate_models, linear_regression
@@ -53,17 +53,31 @@ def r2(y_true, y_pred):
 
 # ---------- cross-validation ----------
 
-def fold_scores(model, df, feature_set, n_splits=N_SPLITS, n_repeats=N_REPEATS):
-    """Score a model on every fold of repeated k-fold CV.
+def kfold_splitter(n_splits=N_SPLITS, n_repeats=N_REPEATS):
+    """Repeated k-fold: shuffles the days, so test days can lie before training days."""
+    return RepeatedKFold(n_splits=n_splits, n_repeats=n_repeats, random_state=RANDOM_STATE)
 
-    Returns one row per fold (5 folds x 10 repeats = 50 rows). The model is
-    fitted on the training part only, so baselines never see the test days.
+
+def time_splitter(n_splits=N_SPLITS):
+    """Time-ordered splits: always train on the past and test on the days after it.
+
+    With 5 splits the data is cut into 6 equal chunks. Split 1 trains on
+    chunk 1 and tests on chunk 2, split 2 trains on chunks 1-2 and tests on
+    chunk 3, and so on. No shuffling, so no random_state is needed.
+    """
+    return TimeSeriesSplit(n_splits=n_splits)
+
+
+def fold_scores(model, df, feature_set, splitter=None):
+    """Score a model on every fold of a splitter (default: repeated k-fold).
+
+    Returns one row per fold (repeated k-fold: 5 folds x 10 repeats = 50 rows).
+    The model is fitted on the training part only, so baselines never see
+    the test days.
     """
     X = get_features(df, feature_set)
     y = get_target(df)
-    splitter = RepeatedKFold(
-        n_splits=n_splits, n_repeats=n_repeats, random_state=RANDOM_STATE
-    )
+    splitter = splitter if splitter is not None else kfold_splitter()
 
     rows = []
     for fold, (train_idx, test_idx) in enumerate(splitter.split(X)):
@@ -72,6 +86,7 @@ def fold_scores(model, df, feature_set, n_splits=N_SPLITS, n_repeats=N_REPEATS):
         y_test = y.iloc[test_idx]
         rows.append({
             "fold": fold,
+            "train_rows": len(train_idx),
             "mae": mae(y_test, y_pred),
             "rmse": rmse(y_test, y_pred),
             "r2": r2(y_test, y_pred),
@@ -88,9 +103,9 @@ def summarise(scores):
     return summary
 
 
-def cross_validate(model, df, feature_set, n_splits=N_SPLITS, n_repeats=N_REPEATS):
-    """MAE, RMSE and R² from repeated k-fold CV: mean and standard deviation."""
-    return summarise(fold_scores(model, df, feature_set, n_splits, n_repeats))
+def cross_validate(model, df, feature_set, splitter=None):
+    """MAE, RMSE and R² across the folds: mean and standard deviation."""
+    return summarise(fold_scores(model, df, feature_set, splitter))
 
 
 def cv_predictions(model, df, feature_set, n_splits=N_SPLITS, n_repeats=N_REPEATS):
@@ -102,9 +117,7 @@ def cv_predictions(model, df, feature_set, n_splits=N_SPLITS, n_repeats=N_REPEAT
     """
     X = get_features(df, feature_set)
     y = get_target(df)
-    splitter = RepeatedKFold(
-        n_splits=n_splits, n_repeats=n_repeats, random_state=RANDOM_STATE
-    )
+    splitter = kfold_splitter(n_splits, n_repeats)
     total = np.zeros(len(df))
     for train_idx, test_idx in splitter.split(X):
         fitted = clone(model).fit(X.iloc[train_idx], y.iloc[train_idx])
@@ -131,15 +144,41 @@ def experiments():
 def run_all(df):
     results, all_folds = [], []
     for name, model, feature_set in experiments():
-        scores = fold_scores(model, df, feature_set)
-        scores.insert(0, "feature_set", feature_set)
-        scores.insert(0, "model", name)
+        scores, row = score_run(name, model, df, feature_set, "k-fold", phase=3)
         all_folds.append(scores)
-
-        row = {"model": name, "feature_set": feature_set, "evaluation": "repeated k-fold (5x10)"}
-        row.update(summarise(scores))
         results.append(row)
     return pd.DataFrame(results), pd.concat(all_folds, ignore_index=True)
+
+
+def score_run(name, model, df, feature_set, evaluation, phase):
+    """Score one model; return its fold scores and one summary row.
+
+    evaluation is "k-fold" (repeated 5-fold, 50 folds) or "time-ordered"
+    (TimeSeriesSplit, 5 folds).
+    """
+    splitter = kfold_splitter() if evaluation == "k-fold" else time_splitter()
+    scores = fold_scores(model, df, feature_set, splitter)
+    labels = {"phase": phase, "model": name, "feature_set": feature_set,
+              "evaluation": evaluation, "rows": len(df)}
+    for position, (key, value) in enumerate(labels.items()):
+        scores.insert(position, key, value)
+    row = dict(labels)
+    row["folds"] = len(scores)
+    row.update(summarise(scores))
+    return scores, row
+
+
+def save_phase(table, path, phase):
+    """Write the rows of one phase into a CSV, keeping the other phases' rows.
+
+    Phase 3 (python -m src.evaluate) and Phase 5 (python -m src.deeper) both
+    write to reports/results.csv; each script only replaces its own rows.
+    """
+    if path.exists():
+        existing = pd.read_csv(path)
+        table = pd.concat([existing[existing["phase"] != phase], table], ignore_index=True)
+    table = table.sort_values("phase", kind="stable")
+    table.round(4).to_csv(path, index=False)
 
 
 # Baselines in a neutral grey (they are the reference); one colour per feature set.
@@ -184,9 +223,9 @@ if __name__ == "__main__":
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
     data = load_processed()
     results, folds = run_all(data)
-    results.round(4).to_csv(REPORTS_DIR / "results.csv", index=False)
-    folds.round(4).to_csv(REPORTS_DIR / "fold_scores.csv", index=False)
+    save_phase(results, REPORTS_DIR / "results.csv", phase=3)
+    save_phase(folds, REPORTS_DIR / "fold_scores.csv", phase=3)
     plot_mae(results, FIGURES_DIR / "05_mae_comparison.png")
 
     with pd.option_context("display.width", 140, "display.float_format", "{:,.3f}".format):
-        print(results.drop(columns="evaluation"))
+        print(results.drop(columns=["phase", "evaluation", "rows"]))

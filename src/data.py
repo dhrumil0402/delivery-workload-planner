@@ -49,11 +49,18 @@ BREAKDOWN_COLUMNS = [
     "fiscal_sector",
 ]
 
+# Phase 5: past totals. Known at planning time, so they are honest features.
+# They only exist after add_lag_features() has been called.
+LAG_COLUMNS = ["yesterday_orders", "last_3_days_avg"]
+
 FEATURE_SETS = {
     "honest": CALENDAR_COLUMNS,
     "what_if": CALENDAR_COLUMNS + SECTOR_COLUMNS,
     # Only for the leakage demonstration: every column except the target.
     "leaky": CALENDAR_COLUMNS + BREAKDOWN_COLUMNS + SECTOR_COLUMNS,
+    # Phase 5: calendar + yesterday's total (+ the average of the last 3 days).
+    "lag": CALENDAR_COLUMNS + ["yesterday_orders"],
+    "lag_3": CALENDAR_COLUMNS + LAG_COLUMNS,
 }
 
 # All possible values of the calendar columns. Fixing them here means the
@@ -122,6 +129,24 @@ def one_hot_calendar(features):
         drop_first=True,
         dtype="int64",
     )
+
+
+def add_lag_features(df):
+    """Add yesterday's total and the average of the last 3 days.
+
+    shift(1) moves every total one row down, so row N gets the total of
+    row N-1 (the previous working day), never its own total. The first row
+    has no yesterday and the first 3 rows have no full 3-day average; those
+    values are left empty (NaN) so the caller can drop them.
+
+    Note: "yesterday" means the previous row, i.e. the previous working day
+    in the file. Over a weekend that is Friday, and in block 2 two working
+    days are missing, so there it is two working days back.
+    """
+    lagged = df.copy()
+    lagged["yesterday_orders"] = df[TARGET].shift(1)
+    lagged["last_3_days_avg"] = df[TARGET].shift(1).rolling(3).mean()
+    return lagged
 
 
 def save_processed(df, path=PROCESSED_FILE):
