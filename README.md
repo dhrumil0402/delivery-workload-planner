@@ -7,6 +7,26 @@ quiet, normal or busy.
 Final individual project for the course *AI Applications* (Xamk).
 This README is filled in phase by phase; installation and results come later.
 
+## How to run
+
+```
+python -m venv .venv
+.venv\Scriptsctivate          # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+pytest                           # all tests
+streamlit run app/app.py         # the app (uses the saved models in models/)
+```
+
+To rebuild everything from the raw data:
+`python -m src.data`, `python -m src.evaluate`, `python -m src.analysis`,
+`python -m src.deeper`, `python -m src.train`.
+
+The app predicts the total orders for a chosen weekday and week of the
+month, shows a typical range (± the cross-validated MAE), a quiet / normal /
+busy label (lower and upper thirds of the 60 historical days), the past 60
+days as a chart, and this model next to the baselines. An optional,
+clearly labelled what-if mode adds the four sector order columns.
+
 ## Data
 
 **Daily Demand Forecasting Orders**, UCI Machine Learning Repository (id 409).

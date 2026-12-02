@@ -713,3 +713,99 @@ Yes, three things:
 - Testing every model on the future instead of shuffled folds showed that the
   models that looked slightly better in k-fold were worse in real use. The
   weekday average was the best honest model there, so I kept it.
+
+---
+
+## Phase 6: Streamlit app (2 Dec 2026)
+
+### What was built
+
+- `src/predict.py`: all the logic the app needs, without Streamlit, so it
+  can be tested:
+  - `load_models()` loads the two saved models (no retraining)
+  - `make_input()` checks the input: week 1–5, day 2–6, sector orders
+    not negative
+  - `predict_orders()` returns one number, never below 0
+  - `error_range()`: prediction ± cross-validated MAE, never below 0
+  - `label_thresholds()` and `day_label()` give the quiet / normal / busy
+    label
+  - `sector_warnings()` warns when a what-if value is outside the 60 days
+  - `history_table()` and `comparison_table()` feed the chart and the table
+- `app/app.py`: one page.
+  - Inputs: week of the month and weekday. Optionally, a what-if checkbox
+    (off by default) with four sector inputs and a yellow "scenario only"
+    warning.
+  - Outputs:
+    - the predicted total
+    - the typical range
+    - the quiet / normal / busy label, with its thresholds
+    - a line chart of actual vs out-of-fold predicted orders for the 60 past
+      days
+    - the comparison table (this model vs the baselines)
+    - an "About this model" section with the data source, model, leakage
+      and limitations
+  - Models and data are loaded once (`st.cache_resource` /
+    `st.cache_data`).
+- `tests/test_predict.py` (69 tests), including three Streamlit `AppTest`
+  tests that run the real page.
+
+### Real results
+
+**Labels.** The thresholds are the lower and upper thirds of the 60
+historical totals:
+- quiet below **247,949**
+- busy above **311,536**
+- normal in between
+
+They split the history into 20 / 20 / 20 days. A value exactly on a
+boundary counts as normal.
+
+**What the app shows (honest model, any week):**
+
+| Day | Prediction | Typical range (± 60,349) | Label |
+|---|---|---|---|
+| Monday | 390,215 | 329,866 – 450,564 | busy |
+| Tuesday | 303,932 | 243,582 – 364,281 | normal |
+| Wednesday | 281,928 | 221,579 – 342,277 | normal |
+| Thursday | 273,968 | 213,619 – 334,318 | normal |
+| Friday | 263,348 | 202,998 – 323,697 | normal |
+
+- The honest model can never say *quiet*, because even Friday's average is
+  above 247,949. The app says this in "About this model".
+- The week of the month does not change the forecast, and the app says
+  that under the prediction.
+
+**What-if mode** starts at the median of each sector column (traffic 44,312;
+banking 1: 32,528; banking 2: 67,181; banking 3: 18,012). With those values
+the forecasts are 257,195–292,319, all normal. A value outside the
+historical range (for example banking 2 = 1,000,000) shows a warning
+instead of crashing. Negative values cannot be entered.
+
+**Checks:**
+- `pytest`: **123 passed, 0 failed** (69 new).
+- `streamlit run app/app.py`: started, and the health check returned `ok`.
+- The `AppTest` tests confirm that:
+  - the page loads with no exception (Monday, week 1: 390,215)
+  - all five weekdays run (Monday busy, the rest normal)
+  - what-if mode works, including the out-of-range warning
+
+### Questions the teacher might ask
+
+**Why is the prediction logic in `src/predict.py` and not in the app?**
+So it can be tested without starting a web page. The tests check every
+week × weekday combination (25 for each model), the label boundaries and
+wrong inputs. `app.py` only builds the page. Then a few `AppTest` tests check
+that the page itself runs.
+
+**Where does the "typical range" come from?**
+It is the prediction ± the cross-validated MAE (60,349 for the honest
+model). I did not use a normal-distribution interval (± 1.96 × std),
+because Phase 5 showed that the errors are not normal: a few spike days
+make the tail long. The MAE is the real average miss on unseen days.
+
+**Why does Tuesday to Friday always say "normal"?**
+Because the model predicts the weekday average. Only Monday's average
+(390,215) is above the busy threshold (311,536). No weekday average is
+below the quiet threshold (247,949). This is honest: the calendar alone
+cannot tell a quiet Thursday from a busy one. A planner gets "Mondays are
+busy", plus a wide range that shows how uncertain the rest is.
